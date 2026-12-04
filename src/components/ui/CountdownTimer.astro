@@ -1,0 +1,94 @@
+---
+// CountdownTimer.astro - Timer 24h pour l'urgence du prix promo
+// Se renouvelle automatiquement toutes les 24h jusqu'au 31 décembre 2026
+---
+
+<div
+  class="bg-gradient-to-r from-rouge-baie via-rouge-baie to-primary-hover text-neige rounded-2xl p-4 sm:p-6 md:p-8 text-center relative overflow-hidden animate-pulse-glow"
+  role="timer"
+  aria-live="polite"
+  aria-label="Temps restant pour l'offre promotionnelle"
+>
+  <!-- Particules décoratives -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div class="absolute top-1/4 left-1/4 w-24 h-24 bg-or/20 rounded-full blur-3xl animate-float" style="animation-delay: 0s;"></div>
+    <div class="absolute top-3/4 right-1/4 w-32 h-32 bg-or/15 rounded-full blur-3xl animate-float" style="animation-delay: 1s;"></div>
+    <div class="absolute bottom-1/4 left-1/2 w-16 h-16 bg-or/10 rounded-full blur-2xl animate-float" style="animation-delay: 2s;"></div>
+  </div>
+
+  <div class="relative z-10">
+    <p class="font-display font-semibold text-lg sm:text-xl mb-4">
+      ⏰ Offre spéciale Noël — Valable encore :
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 md:gap-4" id="promo-countdown">
+      <div class="countdown-item">
+        <span class="countdown-value" data-unit="hours">--</span>
+        <span class="countdown-label">Heures</span>
+      </div>
+      <span class="text-2xl font-bold text-or self-center" aria-hidden="true">:</span>
+      <div class="countdown-item">
+        <span class="countdown-value" data-unit="minutes">--</span>
+        <span class="countdown-label">Min</span>
+      </div>
+      <span class="text-2xl font-bold text-or self-center" aria-hidden="true">:</span>
+      <div class="countdown-item">
+        <span class="countdown-value" data-unit="seconds">--</span>
+        <span class="countdown-label">Sec</span>
+      </div>
+    </div>
+
+    <p class="mt-4 text-sm sm:text-base opacity-90">
+      Après ce délai, le prix repasse à <span class="line-through">8 000 FCFA</span>.
+      L'offre se renouvelle automatiquement toutes les 24h jusqu'au 31 décembre.
+    </p>
+  </div>
+</div>
+
+<script>
+  // Timer 24h qui se renouvelle automatiquement
+  // Basé sur l'heure locale du visiteur, cycle de 24h
+
+  const hoursEl = document.querySelector('[data-unit="hours"]');
+  const minutesEl = document.querySelector('[data-unit="minutes"]');
+  const secondsEl = document.querySelector('[data-unit="seconds"]');
+
+  function getTimeUntilNextCycle() {
+    const now = new Date();
+    // Calculer le temps jusqu'au prochain cycle de 24h (minuit local)
+    const nextCycle = new Date(now);
+    nextCycle.setHours(24, 0, 0, 0); // Minuit prochain
+    return nextCycle.getTime() - now.getTime();
+  }
+
+  function updateTimer() {
+    const diff = getTimeUntilNextCycle();
+
+    if (diff <= 0) {
+      // Si on est exactement à minuit, recalculer pour le lendemain
+      setTimeout(updateTimer, 1000);
+      return;
+    }
+
+    const hours = Math.floor(diff / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    if (hoursEl) hoursEl.textContent = hours.toString().padStart(2, '0');
+    if (minutesEl) minutesEl.textContent = minutes.toString().padStart(2, '0');
+    if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
+  }
+
+  // Démarrer le timer
+  updateTimer();
+  setInterval(updateTimer, 1000);
+
+  // Respecter prefers-reduced-motion
+  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (mediaQuery.matches) {
+    // Désactiver les animations si préférence réduite
+    document.querySelectorAll('.animate-pulse-glow, .animate-float').forEach(el => {
+      el.style.animation = 'none';
+    });
+  }
+</script>

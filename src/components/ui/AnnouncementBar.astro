@@ -1,0 +1,61 @@
+---
+// AnnouncementBar.astro - Bandeau collant "Noël dans X jours" + bouton d'achat
+// Utilise un îlot client:load pour le compte à rebours dynamique
+---
+
+<div class="garland" aria-hidden="true"></div>
+
+<div
+  class="bg-gradient-to-r from-bleu-nuit via-bleu-nuit to-vert-sapin text-neige py-2 px-4 sm:px-6"
+  role="status"
+  aria-live="polite"
+  aria-label="Compte à rebours jusqu'à Noël"
+>
+  <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
+    <div class="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
+      <span class="font-display font-semibold text-lg sm:text-xl text-or" aria-hidden="true">✨</span>
+      <span class="font-display font-medium text-base sm:text-lg">
+        Noël dans
+        <span id="christmas-countdown" class="font-bold text-or mx-1" aria-live="polite">--</span>
+        jours !
+      </span>
+    </div>
+
+    <a
+      href={CHARIOW_URL}
+      class="btn btn-gift shrink-0 whitespace-nowrap"
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cta-position="announcement-bar"
+    >
+      <span>🎁 Réserver mon exemplaire à 2 000 FCFA</span>
+    </a>
+  </div>
+</div>
+
+<script>
+  // Compte à rebours jusqu'à Noël (25 décembre 2026)
+  const CHRISTMAS_DATE = new Date(window.CHRISTMAS_DATE || "2026-12-25T00:00:00").getTime();
+  const countdownEl = document.getElementById('christmas-countdown');
+
+  function updateCountdown() {
+    const now = Date.now();
+    const diff = CHRISTMAS_DATE - now;
+
+    if (diff <= 0) {
+      countdownEl.textContent = "0";
+      return;
+    }
+
+    const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+    countdownEl.textContent = days.toString();
+  }
+
+  // Mise à jour immédiate puis toutes les heures
+  updateCountdown();
+  setInterval(updateCountdown, 60 * 60 * 1000);
+</script>
+
+<style>
+  /* Style spécifique pour ce composant si nécessaire */
+</style>

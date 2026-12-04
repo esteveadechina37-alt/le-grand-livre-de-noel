@@ -1,0 +1,153 @@
+---
+// Base.astro - Layout de base de la page de vente
+// Import des styles globaux (inclut Tailwind v4 + Fontsource)
+
+import '../styles/global.css';
+import type { AstroProps } from 'astro';
+
+interface Props extends AstroProps {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = "Le Grand Livre de Noël — Cahier de missions pour enfants",
+  description = "Le livre d'activités de Noël ultime pour occuper vos enfants (4-8 ans) pendant les fêtes : écriture, dessin, logique, coloriage. PDF à imprimer chez vous, réimprimable à volonté. Téléchargement immédiat.",
+  ogImage = "/og/og-image.jpg"
+} = Astro.props;
+
+const CHARIOW_URL = import.meta.env.PUBLIC_CHARIOW_URL || "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
+const WHATSAPP_NUMBER = "0141506557";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\s+/g, '')}?text=Bonjour%2C%20je%20souhaite%20des%20infos%20sur%20Le%20Grand%20Livre%20de%20No%C3%ABl`;
+const CHRISTMAS_DATE = import.meta.env.PUBLIC_CHRISTMAS_DATE || "2026-12-25T00:00:00";
+---
+
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Open Graph / WhatsApp / Social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
+    <meta property="og:url" content={Astro.site?.href} />
+    <meta property="og:locale" content="fr_FR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={new URL(ogImage, Astro.site).href} />
+
+    <!-- Canonical -->
+    <link rel="canonical" href={Astro.site?.href} />
+
+    <!-- Préchargement des polices critiques -->
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="@fontsource-variable/fredoka/files/fredoka-variable-wght.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="@fontsource/nunito/files/nunito-latin-400.woff2" />
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="@fontsource/nunito/files/nunito-latin-600.woff2" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <!-- JSON-LD pour le produit (optionnel, pour SEO) -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Le Grand Livre de Noël",
+      "description": description,
+      "brand": {
+        "@type": "Brand",
+        "name": "Le Grand Livre de Noël"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": CHARIOW_URL,
+        "priceCurrency": "XOF",
+        "price": "2000",
+        "availability": "https://schema.org/InStock"
+      }
+    })} />
+  </head>
+  <body class="min-h-screen bg-background text-text antialiased">
+    <!-- Bandeau d'annonce collant (Noël dans X jours) - sera affiché par le composant dédié -->
+    <header class="fixed top-0 left-0 right-0 z-50" aria-label="Bandeau d'annonce">
+      <slot name="announcement-bar" />
+    </header>
+
+    <!-- Contenu principal -->
+    <main id="main-content" class="pt-16">
+      <slot />
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-bleu-nuit text-neige py-12" role="contentinfo">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid gap-8 md:grid-cols-3">
+          <div>
+            <h3 class="text-xl font-display font-bold text-or mb-4">Le Grand Livre de Noël</h3>
+            <p class="text-creme text-sm leading-relaxed">
+              Le cahier de missions officiel pour un Noël magique. Activités éducatives, créativité et fierté pour vos enfants.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-display font-semibold text-neige mb-4">Liens rapides</h4>
+            <nav aria-label="Navigation pied de page">
+              <ul class="space-y-2 text-sm text-creme">
+                <li><a href="#modules" class="hover:text-or transition-colors">Les 4 modules</a></li>
+                <li><a href="#apercu" class="hover:text-or transition-colors">Aperçu du livre</a></li>
+                <li><a href="#faq" class="hover:text-or transition-colors">FAQ</a></li>
+                <li><a href="#contact" class="hover:text-or transition-colors">Contact</a></li>
+              </ul>
+            </nav>
+          </div>
+          <div>
+            <h4 class="font-display font-semibold text-neige mb-4">Légal</h4>
+            <ul class="space-y-2 text-sm text-creme">
+              <li><a href="#mentions" class="hover:text-or transition-colors">Mentions légales</a></li>
+              <li><a href="#cgv" class="hover:text-or transition-colors">CGV</a></li>
+              <li><a href="#confidentialite" class="hover:text-or transition-colors">Confidentialité</a></li>
+              <li><a href="#remboursement" class="hover:text-or transition-colors">Politique de remboursement</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 pt-8 border-t border-vert-sapin/30 text-center text-sm text-creme/70">
+          <p>© 2026 Le Grand Livre de Noël. Tous droits réservés.</p>
+          <p class="mt-1">Produit numérique — PDF à imprimer chez vous — Réimprimable à volonté (usage familial)</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Bouton WhatsApp flottant -->
+    <a
+      href={WHATSAPP_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="whatsapp-float"
+      aria-label="Nous contacter sur WhatsApp"
+      title="Besoin d'aide ? Écrivez-nous sur WhatsApp"
+    >
+      <svg width="56" height="56" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <circle cx="28" cy="28" r="28" fill="#25D366" class="animate-pulse-glow"/>
+        <path d="M19.5 28.5C19.5 33.7 21.8 38.5 25.5 42.2L17.5 51.5L26.5 43.5C30.8 47.2 36.5 49.5 42 49.5C53.4 49.5 62.5 40.4 62.5 29C62.5 17.6 53.4 8.5 42 8.5C30.6 8.5 21.5 17.6 21.5 29C21.5 28.5 19.5 28.5 19.5 28.5ZM42 12.5C25.7 12.5 12.5 25.7 12.5 42C12.5 47.2 14.2 52 17 55.8L10.8 53.5L8.5 47.3C4.8 43.8 2.5 38.2 2.5 32C2.5 19.5 12.5 8.5 25 8.5C37.5 8.5 47.5 17.6 47.5 29C47.5 41.5 38.4 51.5 26 51.5C23.8 51.5 21.2 51.2 19.2 50.8L19.5 28.5C22.2 28.5 25.5 30.2 27.2 33.2C30.8 39.2 36.5 42.8 42 42.8C52.5 42.8 61.5 33.7 61.5 23.2C61.5 12.7 52.5 3.5 42 3.5C31.5 3.5 22.5 12.5 22.5 23C22.5 23.5 24.2 23.5 26.5 22.8C31.5 21.2 37.2 21.5 42 21.5C42.5 21.5 42 21.5 42 12.5Z" fill="white"/>
+      </svg>
+    </a>
+
+    <!-- Scripts globaux (compte à rebours Noël, barre d'achat mobile) -->
+    <script is:inline>
+      // Configuration globale pour les îlots
+      window.CHARIOW_URL = "{CHARIOW_URL}";
+      window.WHATSAPP_URL = "{WHATSAPP_URL}";
+      window.CHRISTMAS_DATE = "{CHRISTMAS_DATE}";
+      window.PRICE_PROMO = 2000;
+      window.PRICE_NORMAL = 8000;
+    </script>
+  </body>
+</html>

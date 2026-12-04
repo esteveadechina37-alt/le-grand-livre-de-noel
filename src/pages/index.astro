@@ -1,16 +1,39 @@
 ---
+// src/pages/index.astro
+// Page "bientôt disponible" initiale (étape 0)
+
+import Base from '../layouts/Base.astro';
+import AnnouncementBar from '../components/ui/AnnouncementBar.astro';
+import CountdownTimer from '../components/ui/CountdownTimer.astro';
+import MobileStickyBar from '../components/ui/MobileStickyBar.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Base>
+  <AnnouncementBar slot="announcement-bar" />
+
+  <section class="min-h-screen flex flex-col items-center justify-center p-4 text-center">
+    <div class="animate-float mb-8">
+      <svg width="120" height="120" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="50" cy="50" r="48" fill="#F4B942" stroke="#C62828" stroke-width="2"/>
+        <path d="M50 20 L60 45 L85 45 L65 60 L75 85 L50 70 L25 85 L35 60 L15 45 L40 45 Z" fill="#C62828"/>
+      </svg>
+    </div>
+
+    <h1 class="text-4xl md:text-6xl font-display font-bold text-rouge-baie mb-6">
+      Le Grand Livre de Noël
+    </h1>
+    <p class="text-xl md:text-2xl text-text-muted mb-8 max-w-2xl">
+      La quête magique de l'étoile approche... Préparez-vous à une immersion totale pour vos enfants dès le 25 décembre 2026.
+    </p>
+
+    <div class="w-full max-w-lg mb-12">
+      <CountdownTimer />
+    </div>
+
+    <div class="space-y-4">
+      <p class="text-text-muted">La page de vente sera disponible très bientôt.</p>
+    </div>
+  </section>
+
+  <MobileStickyBar />
+</Base>
