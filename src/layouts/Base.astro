@@ -17,10 +17,10 @@ const {
   ogImage = "/og/og-image.jpg"
 } = Astro.props;
 
-const CHARIOW_URL = import.meta.env.PUBLIC_CHARIOW_URL || "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
+const CHARIOW_URL = "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
 const WHATSAPP_NUMBER = "0141506557";
 const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\s+/g, '')}?text=Bonjour%2C%20je%20souhaite%20des%20infos%20sur%20Le%20Grand%20Livre%20de%20No%C3%ABl`;
-const CHRISTMAS_DATE = import.meta.env.PUBLIC_CHRISTMAS_DATE || "2026-12-25T00:00:00";
+const CHRISTMAS_DATE = "2026-12-25T00:00:00";
 ---
 
 <!DOCTYPE html>
@@ -143,9 +143,9 @@ const CHRISTMAS_DATE = import.meta.env.PUBLIC_CHRISTMAS_DATE || "2026-12-25T00:0
     <!-- Scripts globaux (compte à rebours Noël, barre d'achat mobile) -->
     <script is:inline>
       // Configuration globale pour les îlots
-      window.CHARIOW_URL = "{CHARIOW_URL}";
-      window.WHATSAPP_URL = "{WHATSAPP_URL}";
-      window.CHRISTMAS_DATE = "{CHRISTMAS_DATE}";
+      window.CHARIOW_URL = "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
+      window.WHATSAPP_URL = "https://wa.me/0141506557?text=Bonjour%2C%20je%20souhaite%20des%20infos%20sur%20Le%20Grand%20Livre%20de%20No%C3%ABl";
+      window.CHRISTMAS_DATE = "2026-12-25T00:00:00";
       window.PRICE_PROMO = 2000;
       window.PRICE_NORMAL = 8000;
     </script>
