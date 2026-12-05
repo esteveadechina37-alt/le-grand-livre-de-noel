@@ -3,14 +3,12 @@
 // Usage: <Icon name="gift" class="w-5 h-5" />
 // Les icônes sont des SVG inline pour éviter les problèmes de build
 
-import type { AstroProps } from 'astro';
-
-interface Props extends AstroProps {
+interface Props {
   name: string;
   class?: string;
   width?: string | number;
   height?: string | number;
-  'aria-hidden'?: boolean;
+  'aria-hidden'?: boolean | string;
   'aria-label'?: string;
   fill?: string;
   stroke?: string;
@@ -34,6 +32,7 @@ const iconPaths: Record<string, string> = {
   'sparkles': '<polyline points="17 4 15 8 10 8 8 12 3 16 8 20 10 16 12 12 17 16 22 8 21 4 16 2 8 7 8 12 3 16 8 20 10 16 12 12"></polyline><polyline points="5 12 3 16 8 20"></polyline><polyline points="17 4 15 8 10 8"></polyline>',
   'snowflake': '<line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>',
   'tree': '<path d="M17 21v-6a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v6"></path><path d="M12 21v-10a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v10"></path><path d="M7 21v-14a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14"></path>',
+  'christmas-tree': '<path d="m12 2-3.8 5h2.1l-4.1 5.2h3l-4.6 6h4.8V22h5.2v-3.8h4.8l-4.6-6h3L13.7 7h2.1L12 2Z"></path><path d="M9.5 12.2h5"></path>',
   'star': '<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>',
   'pen-tool': '<path d="M12 19l7-7 3 3-7 7-3-3z"></path><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path><path d="M2 2l7.586 7.586"></path><circle cx="11" cy="11" r="2"></circle>',
   'palette': '<circle cx="13.5" cy="6.5" r="2.5"></circle><circle cx="18.5" cy="11.5" r="2.5"></circle><circle cx="8.5" cy="11.5" r="2.5"></circle><circle cx="13.5" cy="16.5" r="2.5"></circle><path d="M13.5 2C8.5 2 5 5.5 5 10.5c0 4.3 3 7.8 7.5 10 1.5-.5 2.7-1.4 3.5-2.5 1.3 1.8 3.3 3.1 5.5 3.1C23 21 26 16 26 10.5c0-5-3.5-8.5-8.5-8.5z"></path>',
@@ -74,15 +73,16 @@ if (!path) {
   console.warn(`Icon "${name}" not found. Available: ${Object.keys(iconPaths).join(', ')}`);
 }
 
-const a11yAttrs = ariaHidden ? 'aria-hidden="true"' : (ariaLabel ? `aria-label="${ariaLabel}" role="img"` : 'role="img"');
-const classAttrs = className ? `class="${className}"` : '';
+const isHidden = ariaHidden === true || ariaHidden === 'true';
 ---
 
 <svg
   width={width}
   height={height}
-  {a11yAttrs}
-  {classAttrs}
+  aria-hidden={isHidden ? 'true' : undefined}
+  aria-label={!isHidden ? ariaLabel : undefined}
+  role={!isHidden ? 'img' : undefined}
+  class={className || undefined}
   viewBox="0 0 24 24"
   fill={fill}
   stroke={stroke}

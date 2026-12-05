@@ -37,7 +37,7 @@ export const siteConfig = {
   },
 
   // SEO / Open Graph
-  ogImage: "/og/og-image.jpg",
+  ogImage: "/assets/backgrounds/6ac1a54b-f346-4205-9d5b-d37a97dbca3e.jpg",
   ogImageWidth: 1200,
   ogImageHeight: 630,
   twitterHandle: "@legrandlvredenoel",

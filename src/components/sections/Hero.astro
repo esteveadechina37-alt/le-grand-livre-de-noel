@@ -1,521 +1,158 @@
 ---
-// Hero.astro - Section Hero avec mockup livre 3D interactif, promesse, prix, CTA principal
+// Hero.astro - Hero de vente et navigation principale
 import { siteConfig, formatPrice } from '../../config/site';
 import Icon from '../../components/ui/Icon.astro';
-import ParallaxLayers from '../../components/ui/ParallaxLayers.astro';
 ---
 
-<section id="hero" class="relative min-h-[90vh] flex items-center justify-center px-4 sm:px-6 lg:px-8 pt-16" aria-labelledby="hero-title">
-  <!-- Couches de parallaxe pour immersion totale -->
-  <ParallaxLayers />
+<section id="hero" class="hero-scene" aria-labelledby="hero-title">
+  <nav class="hero-nav" aria-label="Navigation principale">
+    <a class="brand-mark" href="#hero" aria-label="Le Grand Livre de Noël, accueil">
+      <span class="brand-emblem" aria-hidden="true"><Icon name="christmas-tree" class="h-6 w-6" /></span>
+      <span class="brand-name">Le Grand Livre <span>de Noël</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hero-nav-links" aria-label="Ouvrir le menu">
+      <span></span><span></span>
+    </button>
+    <div class="nav-links" id="hero-nav-links">
+      <a href="#hero-proof">Le contenu</a>
+      <a href="#hero">Le produit</a>
+      <a href={siteConfig.whatsappUrl} target="_blank" rel="noopener noreferrer">Une question ?</a>
+      <a class="nav-buy" href={siteConfig.chariowUrl} target="_blank" rel="noopener noreferrer" data-cta-position="navigation">
+        Acheter <Icon name="chevron-right" class="h-4 w-4" />
+      </a>
+    </div>
+  </nav>
 
-  <div class="absolute inset-0 z-0" aria-hidden="true">
-    <!-- Particules décoratives hero -->
-    <div class="absolute top-1/4 left-1/4 w-48 h-48 bg-or/20 rounded-full blur-3xl animate-float" style="animation-delay: 0s;"></div>
-    <div class="absolute top-1/2 right-1/4 w-64 h-64 bg-or/15 rounded-full blur-3xl animate-float" style="animation-delay: 1s;"></div>
-    <div class="absolute bottom-1/4 left-1/2 w-32 h-32 bg-or/10 rounded-full blur-2xl animate-float" style="animation-delay: 2s;"></div>
-  </div>
+  <div class="hero-layout">
+    <div class="hero-copy">
+      <p class="hero-eyebrow"><span></span> Noël 2026 · Nouvel An 2027</p>
+      <h1 id="hero-title">Un Noël sans écran.<br /><em>Des heures de magie</em><br />à partager.</h1>
+      <p class="hero-description">
+        Offrez aux enfants de 4 à 8 ans 55 pages de jeux, de dessin et d'histoires à vivre ensemble, loin des écrans.
+        Un PDF à télécharger tout de suite et à réimprimer autant de fois que vous le souhaitez.
+      </p>
 
-  <div class="relative z-10 max-w-7xl mx-auto w-full">
-    <div class="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-      <!-- Colonne gauche : Contenu textuel -->
-      <div class="text-center lg:text-left">
-        <span class="inline-block px-4 py-2 rounded-full bg-or/20 text-rouge-baie font-display font-semibold text-sm mb-6 animate-pulse-glow">
-          <Icon name="tree" class="w-4 h-4 inline mr-1" aria-hidden="true" />
-          Offre de Noël - 75% de réduction
-        </span>
-
-        <h1 id="hero-title" class="font-display font-bold text-rouge-baie mb-6 leading-tight">
-          <span class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl block">Le Grand Livre</span>
-          <span class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl block text-vert-sapin">de Noël</span>
-        </h1>
-
-        <p class="text-xl sm:text-2xl text-text-muted mb-8 max-w-xl mx-auto lg:mx-0">
-          Le cahier de missions magique pour occuper vos enfants (4–8 ans) pendant les fêtes : écriture, dessin, logique, coloriage.
-          <strong class="text-text">PDF à imprimer chez vous, réimprimable à volonté.</strong> Téléchargement immédiat.
-        </p>
-
-        <!-- Prix et CTA -->
-        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
-          <div class="flex items-baseline gap-3">
-            <span class="price font-display font-bold text-rouge-baie text-3xl sm:text-4xl">{formatPrice(siteConfig.pricePromo)}</span>
-            <span class="old-price font-display font-medium text-text-muted line-through text-xl">{formatPrice(siteConfig.priceNormal)}</span>
-          </div>
-        </div>
-
-        <a
-          href={siteConfig.chariowUrl}
-          class="btn btn-gift w-full sm:w-auto text-lg px-8 py-4"
-          target="_blank"
-          rel="noopener noreferrer"
-          data-cta-position="hero-main"
-        >
-          <span>
-            <Icon name="gift" class="w-5 h-5 inline mr-2" aria-hidden="true" />
-            Je commande maintenant à {formatPrice(siteConfig.pricePromo)}
-          </span>
+      <div class="hero-purchase">
+        <a class="hero-buy" href={siteConfig.chariowUrl} target="_blank" rel="noopener noreferrer" data-cta-position="hero-main">
+          Acheter <Icon name="chevron-right" class="h-5 w-5" />
         </a>
-
-        <!-- Réassurances -->
-        <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-text-muted">
-          <span class="flex items-center gap-2">
-            <Icon name="download" class="w-4 h-4" aria-hidden="true" />
-            Téléchargement immédiat
-          </span>
-          <span class="flex items-center gap-2">
-            <Icon name="printer" class="w-4 h-4" aria-hidden="true" />
-            Imprimable à volonté (usage familial)
-          </span>
-          <span class="flex items-center gap-2">
-            <Icon name="smartphone" class="w-4 h-4" aria-hidden="true" />
-            Compatible mobile & tablette
-          </span>
+        <div class="hero-price">
+          <strong>{formatPrice(siteConfig.pricePromo)}</strong>
+          <del>{formatPrice(siteConfig.priceNormal)}</del>
         </div>
       </div>
 
-      <!-- Colonne droite : Mockup livre 3D interactif -->
-      <div class="relative flex justify-center lg:justify-end">
-        <div class="mockup-3d w-full max-w-md sm:max-w-lg" id="hero-mockup-3d" role="img" aria-label="Mockup 3D interactif du Grand Livre de Noël - passez la souris pour le faire pivoter">
-          <div class="book-3d-container" id="book-3d-container">
-            <!-- Livre 3D avec CSS 3D Transforms -->
-            <div class="book-3d" id="book-3d">
-              <!-- Couverture avant -->
-              <div class="book-face book-cover-front" aria-hidden="true">
-                <div class="cover-content">
-                  <div class="cover-ornament">
-                    <svg class="w-16 h-16" fill="none" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="50" cy="50" r="48" fill="#F4B942" stroke="#C62828" stroke-width="2"/>
-                      <path d="M50 20 L60 45 L85 45 L65 60 L75 85 L50 70 L25 85 L35 60 L15 45 L40 45 Z" fill="#C62828"/>
-                    </svg>
-                  </div>
-                  <h2 class="font-display font-bold text-2xl sm:text-3xl text-center mb-2">Le Grand Livre</h2>
-                  <h3 class="font-display font-bold text-2xl sm:text-3xl text-center mb-4">de Noël</h3>
-                  <p class="text-center text-creme mb-6">55 pages d'activités magiques</p>
-                  <div class="flex flex-wrap justify-center gap-2 text-sm">
-                    <span class="px-3 py-1 bg-neige/20 rounded-full flex items-center gap-1">
-                      <Icon name="pen-tool" class="w-3 h-3" aria-hidden="true" />
-                      Écriture
-                    </span>
-                    <span class="px-3 py-1 bg-neige/20 rounded-full flex items-center gap-1">
-                      <Icon name="palette" class="w-3 h-3" aria-hidden="true" />
-                      Coloriage
-                    </span>
-                    <span class="px-3 py-1 bg-neige/20 rounded-full flex items-center gap-1">
-                      <Icon name="brain" class="w-3 h-3" aria-hidden="true" />
-                      Logique
-                    </span>
-                    <span class="px-3 py-1 bg-neige/20 rounded-full flex items-center gap-1">
-                      <Icon name="lightbulb" class="w-3 h-3" aria-hidden="true" />
-                      Dessin
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Couverture arrière -->
-              <div class="book-face book-cover-back" aria-hidden="true">
-                <div class="cover-content back-cover">
-                  <div class="back-ornament">
-                    <Icon name="gift" class="w-16 h-16 text-or" />
-                  </div>
-                  <h3 class="cover-title">Et ce n'est pas tout !</h3>
-                  <p class="cover-desc">3 bonus exclusifs inclus :</p>
-                  <div class="bonus-list">
-                    <div class="bonus-item">
-                      <Icon name="award" class="w-5 h-5 text-or" />
-                      <span>Diplôme du Petit Lutin</span>
-                    </div>
-                    <div class="bonus-item">
-                      <Icon name="mail" class="w-5 h-5 text-vert-sapin" />
-                      <span>Carte de vœux à colorier</span>
-                    </div>
-                    <div class="bonus-item">
-                      <Icon name="tag" class="w-5 h-5 text-rouge-baie" />
-                      <span>Étiquettes cadeaux personnalisables</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Tranches du livre (épaisseur) -->
-              <div class="book-spine" aria-hidden="true"></div>
-              <div class="book-pages-edge book-pages-edge-1" aria-hidden="true"></div>
-              <div class="book-pages-edge book-pages-edge-2" aria-hidden="true"></div>
-              <div class="book-pages-edge book-pages-edge-3" aria-hidden="true"></div>
-              <div class="book-pages-edge book-pages-edge-4" aria-hidden="true"></div>
-              <div class="book-pages-edge book-pages-edge-5" aria-hidden="true"></div>
-            </div>
-
-            <!-- Reflet du livre -->
-            <div class="book-reflection" aria-hidden="true"></div>
-          </div>
-
-          <!-- Indication d'interaction -->
-          <p class="mockup-hint text-center text-sm text-text-muted mt-4" id="mockup-hint">
-            <Icon name="mouse-pointer-2" class="w-4 h-4 inline mr-1" aria-hidden="true" />
-            Survolez pour faire pivoter le livre
-          </p>
-        </div>
+      <div class="hero-proof" id="hero-proof" aria-label="Détails du produit">
+        <span><Icon name="download" class="h-4 w-4" /> PDF immédiat</span>
+        <span><Icon name="printer" class="h-4 w-4" /> À imprimer chez vous</span>
+        <span><Icon name="heart" class="h-4 w-4" /> Pour toute la famille</span>
       </div>
     </div>
+
   </div>
+  <a class="hero-scroll" href="#hero-proof" aria-label="Découvrir le contenu"><span></span></a>
 </section>
 
 <style>
-  /* ===== CONTENEUR 3D ===== */
-  .book-3d-container {
+  .hero-scene {
     position: relative;
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    perspective: 1200px;
-    perspective-origin: center center;
+    isolation: isolate;
+    min-height: min(900px, 100svh);
+    overflow: hidden;
+    padding: calc(52px + 1.5rem) clamp(1.25rem, 6vw, 6rem) 4.5rem;
+    color: #f8f6ee;
+    background: #20362e url('/assets/backgrounds/6ac1a54b-f346-4205-9d5b-d37a97dbca3e.jpg') center 53% / cover no-repeat;
   }
-
-  /* ===== LIVRE 3D ===== */
-  .book-3d {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transform-style: preserve-3d;
-    transform-origin: center center;
-    transition: transform 0.15s ease-out;
-    will-change: transform;
+  .hero-scene::before, .hero-scene::after { position: absolute; inset: 0; z-index: -1; content: ''; }
+  .hero-scene::before { background: linear-gradient(105deg, rgb(104 25 36 / 93%) 0%, rgb(112 29 38 / 82%) 32%, rgb(92 32 35 / 54%) 53%, rgb(25 44 35 / 15%) 100%); }
+  .hero-scene::after { background: linear-gradient(180deg, rgb(49 19 24 / 42%), transparent 28%, rgb(89 20 29 / 18%)); }
+  .hero-nav, .hero-layout { width: min(100%, 1320px); margin-inline: auto; }
+  .hero-nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgb(255 255 255 / 24%); }
+  .brand-mark { display: inline-flex; align-items: center; gap: .75rem; color: white; }
+  .brand-mark:hover { color: white; }
+  .brand-emblem { width: 40px; height: 40px; display: grid; place-items: center; color: #f5d17c; border: 1px solid rgb(245 209 124 / 75%); border-radius: 50%; background: rgb(112 24 31 / 50%); }
+  .brand-name { font: 700 1rem/1.05 var(--font-family-display); }
+  .brand-name span { display: block; color: #f0c875; }
+  .nav-links { display: flex; align-items: center; gap: clamp(1.25rem, 3vw, 2.75rem); }
+  .nav-links a { color: rgb(255 255 255 / 87%); font-size: .92rem; font-weight: 700; }
+  .nav-links a:hover { color: #f0c875; }
+  .nav-links .nav-buy { display: inline-flex; align-items: center; gap: .45rem; padding: .72rem 1.05rem; color: #17362b; background: #f0c875; border-radius: 3px; }
+  .nav-links .nav-buy:hover { color: #17362b; background: #ffe0a0; }
+  .nav-toggle { display: none; }
+  .hero-layout { min-height: min(700px, calc(100svh - 170px)); display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(2rem, 5vw, 5.5rem); padding-block: 3.5rem 2rem; }
+  .hero-copy { max-width: 610px; animation: hero-enter .7s both; }
+  .hero-eyebrow { display: flex; align-items: center; gap: .65rem; margin: 0 0 1.35rem; color: #f0c875; font-size: .78rem; font-weight: 800; text-transform: uppercase; }
+  .hero-eyebrow span { width: 26px; height: 1px; background: currentColor; }
+  .hero-copy h1 { margin: 0; color: #fffdf6; font-family: var(--font-family-display); font-size: clamp(2.75rem, 5vw, 5.35rem); font-weight: 700; line-height: .99; }
+  .hero-copy h1 em { color: #f0c875; font-style: normal; }
+  .hero-description { max-width: 530px; margin: 1.5rem 0 1.8rem; color: rgb(255 255 255 / 84%); font-size: 1.08rem; line-height: 1.7; }
+  .hero-purchase { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
+  .hero-buy { min-height: 54px; display: inline-flex; align-items: center; justify-content: center; gap: 1rem; padding: .85rem 1.45rem; color: #19382d; background: #f0c875; border-radius: 3px; font-size: 1rem; font-weight: 900; box-shadow: 0 8px 24px rgb(0 0 0 / 18%); transition: transform .2s, background .2s; }
+  .hero-buy:hover { color: #19382d; background: #ffe0a0; transform: translateY(-2px); }
+  .hero-price { display: flex; align-items: baseline; gap: .7rem; }
+  .hero-price strong { color: white; font: 700 1.35rem var(--font-family-display); }
+  .hero-price del { color: rgb(255 255 255 / 62%); font-size: .92rem; }
+  .hero-proof { display: flex; flex-wrap: wrap; gap: .7rem 1.35rem; margin-top: 2rem; color: rgb(255 255 255 / 78%); font-size: .79rem; }
+  .hero-proof span { display: inline-flex; align-items: center; gap: .45rem; }
+  .hero-proof svg { color: #f0c875; }
+  .hero-scroll { position: absolute; bottom: 1.5rem; left: 50%; width: 22px; height: 34px; display: flex; justify-content: center; padding-top: 7px; border: 1px solid rgb(255 255 255 / 55%); border-radius: 99px; transform: translateX(-50%); }
+  .hero-scroll span { width: 3px; height: 7px; background: #f0c875; border-radius: 3px; }
+  @keyframes hero-enter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 900px) {
+    .hero-scene { min-height: auto; padding-inline: 1.5rem; }
+    .hero-layout { min-height: auto; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); gap: 1.25rem; padding-block: 3.5rem; }
+    .hero-copy h1 { font-size: clamp(2.7rem, 7vw, 4rem); }
+    .hero-description { font-size: 1rem; }
+    .hero-proof { gap: .65rem .9rem; }
   }
-
-  /* Faces du livre */
-  .book-face {
-    position: absolute;
-    inset: 0;
-    border-radius: 16px;
-    backface-visibility: hidden;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 40px 32px;
-    box-shadow:
-      0 20px 40px -12px #0008,
-      inset 0 1px 0 #fff2,
-      inset 0 -1px 0 #0002;
+  @media (max-width: 760px) {
+    .hero-layout { display: flex; flex-direction: column; align-items: stretch; gap: 1.5rem; }
+    .hero-copy { max-width: none; }
   }
-
-  .book-cover-front {
-    background: linear-gradient(135deg, #c62828 0%, #991b1b 35%, #166534 100%);
-    color: #fffef7;
-    transform: rotateY(0deg) translateZ(8px);
-    z-index: 10;
-    border: 2px solid #f4b942;
+  @media (max-width: 640px) {
+    .hero-scene { padding: calc(46px + .55rem) 1.15rem 3.5rem; background-color: #792832; background-position: center bottom; background-size: 100% auto; }
+    .hero-scene::before { background: linear-gradient(180deg, #792832 0%, #792832 52%, rgb(111 33 41 / 88%) 62%, rgb(35 43 33 / 12%) 90%); }
+    .hero-nav { min-height: 64px; }
+    .brand-emblem { width: 34px; height: 34px; }
+    .brand-name { font-size: .9rem; }
+    .nav-toggle { width: 42px; height: 42px; display: grid; align-content: center; justify-items: center; gap: 6px; border: 1px solid rgb(255 255 255 / 35%); border-radius: 3px; background: transparent; }
+    .nav-toggle span { width: 17px; height: 1px; background: white; }
+    .nav-links { position: absolute; top: 70px; right: 1rem; left: 1rem; z-index: 3; display: none; align-items: stretch; gap: 0; padding: .5rem 1rem; background: #15362c; box-shadow: 0 14px 28px rgb(0 0 0 / 22%); }
+    .nav-links.is-open { display: flex; flex-direction: column; }
+    .nav-links a { padding: .85rem 0; border-bottom: 1px solid rgb(255 255 255 / 14%); }
+    .nav-links .nav-buy { justify-content: center; margin-block: .6rem; padding: .8rem 1rem; border: 0; }
+    .hero-layout { display: flex; flex-direction: column; align-items: stretch; gap: 1.2rem; padding-block: 2.4rem 1rem; }
+    .hero-copy { max-width: none; }
+    .hero-eyebrow { margin-bottom: 1rem; font-size: .7rem; }
+    .hero-copy h1 { font-size: clamp(2.6rem, 11vw, 3.55rem); }
+    .hero-description { margin-block: 1.1rem 1.25rem; font-size: .95rem; line-height: 1.55; }
+    .hero-purchase { gap: .85rem; }
+    .hero-buy { min-height: 49px; flex: 1; }
+    .hero-price { flex-direction: column; gap: 0; }
+    .hero-price strong { font-size: 1.15rem; }
+    .hero-price del { font-size: .78rem; }
+    .hero-proof { gap: .5rem 1rem; margin-top: 1.2rem; font-size: .72rem; }
+    .hero-scroll { display: none; }
   }
-
-  .book-cover-back {
-    background: linear-gradient(135deg, #166534 0%, #15803d 50%, #c62828 100%);
-    color: #fffef7;
-    transform: rotateY(180deg) translateZ(8px);
-    z-index: 5;
-    border: 2px solid #f4b942;
-  }
-
-  /* Dos du livre (épaisseur) */
-  .book-spine {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    width: 16px;
-    background: linear-gradient(90deg, #e5e7eb 0%, #d1d5db 30%, #f4b942 50%, #d1d5db 70%, #e5e7eb 100%);
-    border-radius: 0 16px 16px 0;
-    transform: rotateY(-90deg) translateZ(8px) translateX(-8px);
-    transform-origin: right center;
-    box-shadow:
-      inset 2px 0 8px #0003,
-      -2px 0 8px #0002;
-    z-index: 8;
-  }
-
-  /* Tranches des pages (effet d'épaisseur) */
-  .book-pages-edge {
-    position: absolute;
-    top: 2px;
-    bottom: 2px;
-    right: 0;
-    width: 14px;
-    background: linear-gradient(90deg,
-      #fffef7 0%,
-      #fff8ed 20%,
-      #fef3c7 40%,
-      #fff8ed 60%,
-      #fffef7 80%,
-      #fef3c7 100%
-    );
-    border-radius: 0 12px 12px 0;
-    transform-origin: right center;
-    box-shadow:
-      inset 1px 0 3px #0001,
-      1px 0 4px #0002;
-    opacity: 0.9;
-  }
-
-  .book-pages-edge-1 { transform: rotateY(-90deg) translateZ(7.5px) translateX(-7px); z-index: 7; }
-  .book-pages-edge-2 { transform: rotateY(-90deg) translateZ(6.5px) translateX(-6.5px); z-index: 6; opacity: 0.8; }
-  .book-pages-edge-3 { transform: rotateY(-90deg) translateZ(5.5px) translateX(-5.5px); z-index: 5; opacity: 0.7; }
-  .book-pages-edge-4 { transform: rotateY(-90deg) translateZ(4.5px) translateX(-4.5px); z-index: 4; opacity: 0.6; }
-  .book-pages-edge-5 { transform: rotateY(-90deg) translateZ(3.5px) translateX(-3.5px); z-index: 3; opacity: 0.5; }
-
-  /* Contenu de la couverture */
-  .cover-content {
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .cover-ornament {
-    filter: drop-shadow(0 8px 24px #c6282880);
-    animation: cover-pulse 3s ease-in-out infinite;
-  }
-
-  @keyframes cover-pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.05); }
-  }
-
-  .cover-title {
-    font-family: 'Fredoka', sans-serif;
-    font-size: clamp(1.5rem, 4vw, 2.25rem);
-    font-weight: 700;
-    text-shadow: 0 4px 20px #0006;
-    margin-top: 16px;
-  }
-
-  .cover-desc {
-    font-size: 1rem;
-    color: #fffef7cc;
-    margin-top: 8px;
-  }
-
-  .back-cover .cover-title {
-    color: #fef08a;
-  }
-
-  .back-ornament {
-    animation: back-pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes back-pulse {
-    0%, 100% { transform: scale(1) rotate(0deg); }
-    50% { transform: scale(1.1) rotate(5deg); }
-  }
-
-  .bonus-list {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin: 20px 0;
-    text-align: left;
-    max-width: 260px;
-  }
-
-  .bonus-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    background: #fff2;
-    border: 1px solid #fff3;
-    border-radius: 10px;
-    font-weight: 600;
-    color: #fffef7;
-    font-size: 0.85rem;
-    transition: all 0.2s;
-  }
-
-  .bonus-item:hover {
-    background: #fff3;
-    transform: translateX(4px);
-  }
-
-  /* ===== REFLET ===== */
-  .book-reflection {
-    position: absolute;
-    bottom: -15%;
-    left: 10%;
-    right: 10%;
-    height: 40%;
-    background: linear-gradient(180deg,
-      rgba(198, 40, 40, 0.15) 0%,
-      rgba(22, 101, 52, 0.08) 50%,
-      transparent 100%
-    );
-    border-radius: 50% / 100%;
-    filter: blur(12px);
-    transform: scaleX(0.9);
-    opacity: 0.6;
-    animation: reflection-breathe 4s ease-in-out infinite;
-    pointer-events: none;
-  }
-
-  @keyframes reflection-breathe {
-    0%, 100% { opacity: 0.5; transform: scaleX(0.9) scaleY(1); }
-    50% { opacity: 0.7; transform: scaleX(0.95) scaleY(1.1); }
-  }
-
-  /* ===== INDICATION ===== */
-  .mockup-hint {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    opacity: 0.7;
-    transition: opacity 0.3s;
-    animation: hint-fade 4s ease-in-out infinite;
-  }
-
-  @keyframes hint-fade {
-    0%, 100% { opacity: 0.5; }
-    50% { opacity: 0.9; }
-  }
-
-  .mockup-3d:hover .mockup-hint {
-    opacity: 0;
-  }
-
-  /* ===== RESPONSIVE ===== */
-  @media (max-width: 768px) {
-    .book-3d-container {
-      perspective: 800px;
-    }
-
-    .book-face {
-      padding: 24px 20px;
-    }
-
-    .cover-title { font-size: 1.25rem; }
-    .cover-desc { font-size: 0.9rem; }
-    .bonus-item { font-size: 0.8rem; padding: 8px 10px; }
-  }
-
-  @media (max-width: 480px) {
-    .book-3d-container {
-      perspective: 600px;
-    }
-
-    .book-spine,
-    .book-pages-edge {
-      width: 10px;
-    }
-
-    .book-pages-edge-1 { transform: rotateY(-90deg) translateZ(7.5px) translateX(-5px); }
-    .book-pages-edge-2 { transform: rotateY(-90deg) translateZ(6.5px) translateX(-4.5px); }
-    .book-pages-edge-3 { transform: rotateY(-90deg) translateZ(5.5px) translateX(-4px); }
-    .book-pages-edge-4 { transform: rotateY(-90deg) translateZ(4.5px) translateX(-3.5px); }
-    .book-pages-edge-5 { transform: rotateY(-90deg) translateZ(3.5px) translateX(-3px); }
-  }
-
-  /* ===== REDUCED MOTION ===== */
-  @media (prefers-reduced-motion: reduce) {
-    .book-3d {
-      transition: none !important;
-    }
-
-    .cover-ornament,
-    .back-ornament,
-    .book-reflection,
-    .mockup-hint {
-      animation: none !important;
-    }
-  }
-
-  /* ===== SAVE DATA ===== */
-  @media (prefers-reduced-data: reduce) {
-    .mockup-3d {
-      display: none;
-    }
-  }
+  @media (prefers-reduced-motion: reduce) { .hero-copy { animation: none; } }
 </style>
 
 <script>
-  // Interaction 3D du livre avec la souris
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const prefersReducedData = window.matchMedia('(prefers-reduced-data: reduce)').matches || navigator.connection?.saveData;
+  const navToggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const navLinks = document.getElementById('hero-nav-links');
 
-  if (!prefersReducedMotion && !prefersReducedData) {
-    const container = document.getElementById('book-3d-container');
-    const book = document.getElementById('book-3d');
-    const hint = document.getElementById('mockup-hint');
+  navToggle?.addEventListener('click', () => {
+    const isOpen = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!isOpen));
+    navToggle.setAttribute('aria-label', isOpen ? 'Ouvrir le menu' : 'Fermer le menu');
+    navLinks?.classList.toggle('is-open', !isOpen);
+  });
 
-    if (container && book) {
-      let currentX = 0;
-      let currentY = 0;
-      let targetX = 0;
-      let targetY = 0;
-      let animationId = null;
-      let isHovering = false;
-
-      // Animation loop fluide
-      function animate() {
-        // Interpolation fluide (easing)
-        currentX += (targetX - currentX) * 0.15;
-        currentY += (targetY - currentY) * 0.15;
-
-        // Appliquer la rotation
-        book.style.transform = `rotateY(${currentX}deg) rotateX(${currentY}deg)`;
-
-        // Continuer l'animation
-        animationId = requestAnimationFrame(animate);
-      }
-
-      // Gestion du survol de la souris
-      container.addEventListener('mousemove', (e) => {
-        const rect = container.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
-
-        // Calculer l'angle basé sur la position de la souris
-        // Max 15 degrés de rotation
-        const maxRotate = 15;
-        targetX = ((e.clientX - centerX) / (rect.width / 2)) * maxRotate;
-        targetY = -((e.clientY - centerY) / (rect.height / 2)) * maxRotate * 0.7; // Moins de rotation sur X
-
-        isHovering = true;
-        if (hint) hint.style.opacity = '0';
-      });
-
-      container.addEventListener('mouseleave', () => {
-        // Retour à la position initiale
-        targetX = 0;
-        targetY = 0;
-        isHovering = false;
-        if (hint) hint.style.opacity = '0.7';
-      });
-
-      // Support tactile
-      container.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 1) {
-          const rect = container.getBoundingClientRect();
-          const centerX = rect.left + rect.width / 2;
-          const centerY = rect.top + rect.height / 2;
-          const maxRotate = 10; // Moins sensible au toucher
-
-          targetX = ((e.touches[0].clientX - centerX) / (rect.width / 2)) * maxRotate;
-          targetY = -((e.touches[0].clientY - centerY) / (rect.height / 2)) * maxRotate * 0.7;
-        }
-      }, { passive: true });
-
-      container.addEventListener('touchend', () => {
-        targetX = 0;
-        targetY = 0;
-      });
-
-      // Démarrer l'animation
-      animate();
-
-      // Nettoyage (optionnel, pour SPA)
-      window.addEventListener('beforeunload', () => {
-        if (animationId) cancelAnimationFrame(animationId);
-      });
-    }
-  }
+  navLinks?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      navToggle?.setAttribute('aria-expanded', 'false');
+      navToggle?.setAttribute('aria-label', 'Ouvrir le menu');
+      navLinks.classList.remove('is-open');
+    });
+  });
 </script>

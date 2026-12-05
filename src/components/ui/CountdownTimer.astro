@@ -1,65 +1,48 @@
 ---
-// CountdownTimer.astro - Timer 24h pour l'urgence du prix promo
-// Se renouvelle automatiquement toutes les 24h jusqu'au 31 décembre 2026
-import { siteConfig } from '@/config/site';
-import Icon from '@/components/ui/Icon.astro';
+// CountdownTimer.astro - Bandeau promotionnel fixe avec compte à rebours 24 h
+import { siteConfig } from '../../config/site';
+import Icon from './Icon.astro';
 ---
 
-<div
-  class="bg-gradient-to-r from-rouge-baie via-rouge-baie to-primary-hover text-neige rounded-2xl p-4 sm:p-6 md:p-8 text-center relative overflow-hidden animate-pulse-glow"
-  role="timer"
-  aria-live="polite"
-  aria-label="Temps restant pour l'offre promotionnelle"
->
-  <!-- Particules décoratives -->
-  <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-    <div class="absolute top-1/4 left-1/4 w-24 h-24 bg-or/20 rounded-full blur-3xl animate-float" style="animation-delay: 0s;"></div>
-    <div class="absolute top-3/4 right-1/4 w-32 h-32 bg-or/15 rounded-full blur-3xl animate-float" style="animation-delay: 1s;"></div>
-    <div class="absolute bottom-1/4 left-1/2 w-16 h-16 bg-or/10 rounded-full blur-2xl animate-float" style="animation-delay: 2s;"></div>
-  </div>
-
-  <div class="relative z-10">
-    <p class="font-display font-semibold text-lg sm:text-xl mb-4">
-      <Icon name="clock" class="w-5 h-5 inline mr-1" aria-hidden="true" /> Offre spéciale Noël — Valable encore :
-    </p>
-
-    <div class="flex items-center justify-center gap-1 sm:gap-2" id="promo-countdown" style="flex-wrap: nowrap; min-width: 0;">
-      <div class="countdown-item flex-shrink-0 min-w-[60px] sm:min-w-[70px]">
-        <span class="countdown-value" data-unit="hours">--</span>
-        <span class="countdown-label">Heures</span>
-      </div>
-      <span class="text-xl sm:text-2xl font-bold text-or flex-shrink-0" aria-hidden="true">:</span>
-      <div class="countdown-item flex-shrink-0 min-w-[60px] sm:min-w-[70px]">
-        <span class="countdown-value" data-unit="minutes">--</span>
-        <span class="countdown-label">Min</span>
-      </div>
-      <span class="text-xl sm:text-2xl font-bold text-or flex-shrink-0" aria-hidden="true">:</span>
-      <div class="countdown-item flex-shrink-0 min-w-[60px] sm:min-w-[70px]">
-        <span class="countdown-value" data-unit="seconds">--</span>
-        <span class="countdown-label">Sec</span>
-      </div>
-    </div>
-
-    <p class="mt-4 text-sm sm:text-base opacity-90">
-      Après ce délai, le prix repasse à <span class="line-through">8 000 FCFA</span>.
-      L'offre se renouvelle automatiquement toutes les 24h jusqu'au 31 décembre.
-    </p>
-  </div>
+<div class="promo-ribbon" role="timer" aria-label="Temps restant pour l'offre promotionnelle">
+  <span class="promo-label"><Icon name="clock" class="h-4 w-4" /> Offre de Noël</span>
+  <span class="promo-copy">Le prix réduit expire dans</span>
+  <span class="promo-time" aria-live="off">
+    <span data-unit="hours">--</span><b>:</b><span data-unit="minutes">--</span><b>:</b><span data-unit="seconds">--</span>
+  </span>
+  <a href={siteConfig.chariowUrl} target="_blank" rel="noopener noreferrer" data-cta-position="promo-ribbon">
+    Acheter <span aria-hidden="true">→</span>
+  </a>
 </div>
 
-<script>
-  // Timer 24h qui se renouvelle automatiquement
-  // Basé sur l'heure locale du visiteur, cycle de 24h
+<style>
+  .promo-ribbon { position: fixed; inset: 0 0 auto; z-index: 100; min-height: 52px; display: flex; align-items: center; justify-content: center; gap: clamp(.7rem, 2vw, 1.6rem); padding: .5rem 1rem; color: #fffaf0; background: linear-gradient(105deg, #79242d 0%, #9a3036 42%, #174332 100%); border-bottom: 2px solid #e6bf68; box-shadow: 0 5px 18px rgb(23 28 20 / 22%); font-size: .78rem; }
+  .promo-label { display: inline-flex; align-items: center; gap: .45rem; color: #ffe3a0; font-weight: 800; text-transform: uppercase; }
+  .promo-label svg { width: 17px; height: 17px; }
+  .promo-time { display: inline-flex; align-items: center; gap: .25rem; font-variant-numeric: tabular-nums; font-weight: 900; }
+  .promo-time span { min-width: 2rem; padding: .27rem .32rem; text-align: center; color: #fffaf0; background: rgb(30 20 18 / 28%); border: 1px solid rgb(255 227 160 / 48%); border-radius: 3px; box-shadow: inset 0 1px 2px rgb(0 0 0 / 15%); }
+  .promo-time b { color: #ffe3a0; }
+  .promo-ribbon a { display: inline-flex; align-items: center; gap: .55rem; padding: .42rem .9rem; color: #57232a; background: #ffe3a0; border: 1px solid rgb(255 255 255 / 54%); border-radius: 3px; font-weight: 900; box-shadow: 0 2px 6px rgb(0 0 0 / 13%); }
+  .promo-ribbon a:hover { color: #43181e; background: #fff0c8; }
+  @media (max-width: 560px) {
+    .promo-ribbon { min-height: 46px; justify-content: space-between; gap: .35rem; padding-inline: .7rem; font-size: .68rem; }
+    .promo-label { font-size: .62rem; }
+    .promo-label svg, .promo-copy { display: none; }
+    .promo-time { gap: .13rem; }
+    .promo-time span { min-width: 1.7rem; padding: .22rem .2rem; }
+    .promo-ribbon a { padding: .38rem .55rem; }
+  }
+</style>
 
+<script>
   const hoursEl = document.querySelector('[data-unit="hours"]');
   const minutesEl = document.querySelector('[data-unit="minutes"]');
   const secondsEl = document.querySelector('[data-unit="seconds"]');
 
   function getTimeUntilNextCycle() {
     const now = new Date();
-    // Calculer le temps jusqu'au prochain cycle de 24h (minuit local)
     const nextCycle = new Date(now);
-    nextCycle.setHours(24, 0, 0, 0); // Minuit prochain
+    nextCycle.setHours(24, 0, 0, 0);
     return nextCycle.getTime() - now.getTime();
   }
 
@@ -67,7 +50,6 @@ import Icon from '@/components/ui/Icon.astro';
     const diff = getTimeUntilNextCycle();
 
     if (diff <= 0) {
-      // Si on est exactement à minuit, recalculer pour le lendemain
       setTimeout(updateTimer, 1000);
       return;
     }
@@ -81,16 +63,6 @@ import Icon from '@/components/ui/Icon.astro';
     if (secondsEl) secondsEl.textContent = seconds.toString().padStart(2, '0');
   }
 
-  // Démarrer le timer
   updateTimer();
   setInterval(updateTimer, 1000);
-
-  // Respecter prefers-reduced-motion
-  const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (mediaQuery.matches) {
-    // Désactiver les animations si préférence réduite
-    document.querySelectorAll('.animate-pulse-glow, .animate-float').forEach(el => {
-      el.style.animation = 'none';
-    });
-  }
 </script>

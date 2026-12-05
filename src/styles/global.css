@@ -23,8 +23,8 @@
   --color-border: #E0E7EF;
 
   /* === Typographie === */
-  --font-family-display: "Fredoka", system-ui, sans-serif;
-  --font-family-body: "Nunito", system-ui, sans-serif;
+  --font-family-display: "Open Sans", sans-serif;
+  --font-family-body: "Open Sans", sans-serif;
 
   /* === Espacements personnalisés === */
   --spacing-xs: 0.25rem;
@@ -59,10 +59,7 @@
 }
 
 /* === Fontsource - Polices hébergées localement === */
-@import "@fontsource-variable/fredoka";
-@import "@fontsource/nunito/400.css";
-@import "@fontsource/nunito/600.css";
-@import "@fontsource/nunito/700.css";
+@import "@fontsource-variable/open-sans";
 
 /* === Base styles === */
 * {
@@ -354,7 +351,22 @@ img {
   bottom: 100px;
   right: var(--spacing-lg);
   z-index: 90;
-  animation: float 3s ease-in-out infinite;
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: #25d366;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.24);
+  transition: transform 180ms ease, background 180ms ease;
+}
+
+.whatsapp-float:hover {
+  color: #fff;
+  background: #1eae54;
+  transform: translateY(-2px);
 }
 
 @media (max-width: 640px) {

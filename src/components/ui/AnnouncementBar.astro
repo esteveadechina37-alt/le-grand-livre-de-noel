@@ -10,10 +10,11 @@ const PRICE_PROMO = siteConfig.pricePromo;
 <div class="garland" aria-hidden="true"></div>
 
 <div
-  class="bg-gradient-to-r from-bleu-nuit via-bleu-nuit to-vert-sapin text-neige py-2 px-4 sm:px-6"
+  class="bg-linear-to-r from-bleu-nuit via-bleu-nuit to-vert-sapin text-neige py-2 px-4 sm:px-6"
   role="status"
   aria-live="polite"
   aria-label="Compte à rebours jusqu'à Noël"
+  data-christmas-date={siteConfig.christmasDate}
 >
   <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
     <div class="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
@@ -39,10 +40,13 @@ const PRICE_PROMO = siteConfig.pricePromo;
 
 <script>
   // Compte à rebours jusqu'à Noël (25 décembre 2026)
-  const CHRISTMAS_DATE = new Date(window.CHRISTMAS_DATE || "2026-12-25T00:00:00").getTime();
-  const countdownEl = document.getElementById('christmas-countdown');
+  const announcement = document.querySelector('[data-christmas-date]');
+  const CHRISTMAS_DATE = new Date(announcement?.getAttribute('data-christmas-date') || "2026-12-25T00:00:00").getTime();
+  const countdownEl = announcement?.querySelector('#christmas-countdown');
 
   function updateCountdown() {
+    if (!countdownEl) return;
+
     const now = Date.now();
     const diff = CHRISTMAS_DATE - now;
 
