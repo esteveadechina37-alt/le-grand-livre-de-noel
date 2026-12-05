@@ -1,0 +1,127 @@
+---
+// VideoSection.astro - Section vidéo avec thumbnail cliquable (chargement différé)
+// Props: title, description, videoId (YouTube), thumbnailUrl, ctaText
+import { siteConfig } from '@/config/site';
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  videoId: string; // YouTube ID ou URL
+  thumbnailUrl: string;
+  ctaText?: string;
+  id?: string;
+}
+
+const { title, description, videoId, thumbnailUrl, ctaText = "Regarder la vidéo", id } = Astro.props;
+---
+
+<section id={id || `video-${videoId}`} class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8" aria-labelledby={`${id || `video-${videoId}`}-title`}>
+  <div class="max-w-7xl mx-auto">
+    <header class="text-center mb-12">
+      <h2 id={`${id || `video-${videoId}`}-title`} class="font-display font-bold text-rouge-baie text-3xl sm:text-4xl mb-4">
+        {title}
+      </h2>
+      <p class="text-lg text-text-muted max-w-2xl mx-auto">
+        {description}
+      </p>
+    </header>
+
+    <div class="relative max-w-4xl mx-auto" data-video-player data-video-id={videoId}>
+      <!-- Thumbnail avec bouton play -->
+      <div class="video-thumbnail relative rounded-2xl overflow-hidden shadow-strong cursor-pointer bg-bleu-nuit" data-video-trigger>
+        <img
+          src={thumbnailUrl}
+          alt={`Aperçu : ${title}`}
+          class="w-full h-auto object-cover opacity-80 transition-opacity hover:opacity-100"
+          loading="lazy"
+          width="1280"
+          height="720"
+        />
+
+        <!-- Overlay dégradé -->
+        <div class="absolute inset-0 bg-gradient-to-t from-bleu-nuit/90 via-bleu-nuit/20 to-transparent" />
+
+        <!-- Bouton play central -->
+        <button
+          class="absolute inset-0 flex items-center justify-center z-10 transition-transform hover:scale-110 focus:outline-none focus:ring-4 focus:ring-or"
+          aria-label={ctaText}
+          data-play-btn
+        >
+          <div class="w-20 h-20 sm:w-24 sm:h-24 md:w-28 md:h-28 bg-or/90 backdrop-blur-sm rounded-full flex items-center justify-center shadow-strong animate-pulse-glow">
+            <Icon name="play" class="w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 text-bleu-nuit ml-1" aria-hidden="true" />
+          </div>
+        </button>
+
+        <!-- Texte CTA sous la vidéo -->
+        <div class="absolute bottom-0 left-0 right-0 p-6 text-center z-10">
+          <span class="px-6 py-3 bg-rouge-baie text-neige rounded-full font-display font-semibold text-base shadow-medium">
+            {ctaText}
+          </span>
+        </div>
+      </div>
+
+      <!-- Conteneur pour le player YouTube (injecté au clic) -->
+      <div class="video-player hidden relative aspect-video rounded-2xl overflow-hidden" data-video-embed></div>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Chargement différé de YouTube au clic sur la thumbnail
+  document.querySelectorAll('[data-video-trigger]').forEach(trigger => {
+    const embedContainer = trigger.parentElement?.querySelector('[data-video-embed]');
+    const playBtn = trigger.querySelector('[data-play-btn]');
+
+    if (!embedContainer) return;
+
+    trigger.addEventListener('click', () => {
+      if (embedContainer.classList.contains('loaded')) return;
+
+      const videoId = trigger.closest('[data-video-player]')?.dataset?.videoId || '';
+      if (!videoId) return;
+
+      // Masquer thumbnail, afficher player
+      trigger.style.display = 'none';
+      embedContainer.classList.remove('hidden');
+      embedContainer.classList.add('loaded');
+
+      // Injecter iframe YouTube
+      embedContainer.innerHTML = `
+        <iframe
+          width="100%"
+          height="100%"
+          src="https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1"
+          title="${trigger.querySelector('img')?.alt || 'Vidéo'}"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="eager"
+        ></iframe>
+      `;
+
+      // Analytics event
+      if (typeof gtag !== 'undefined') {
+        gtag('event', 'video_play', {
+          video_id: videoId,
+          video_title: trigger.querySelector('img')?.alt
+        });
+      }
+    }, { once: true });
+  });
+</script>
+
+<style>
+  .video-thumbnail {
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-thumbnail img {
+    transform: scale(1.02);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  .video-thumbnail:hover img {
+    transform: scale(1.05);
+  }
+</style>

@@ -1,7 +1,10 @@
 ---
 // AnnouncementBar.astro - Bandeau collant "Noël dans X jours" + bouton d'achat
 // Utilise un îlot client:load pour le compte à rebours dynamique
-const CHARIOW_URL = "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
+import { siteConfig, formatPrice } from '../../config/site';
+import Icon from '../ui/Icon.astro';
+const CHARIOW_URL = siteConfig.chariowUrl;
+const PRICE_PROMO = siteConfig.pricePromo;
 ---
 
 <div class="garland" aria-hidden="true"></div>
@@ -14,7 +17,7 @@ const CHARIOW_URL = "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
 >
   <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-4">
     <div class="flex items-center gap-3 flex-wrap justify-center sm:justify-start">
-      <span class="font-display font-semibold text-lg sm:text-xl text-or" aria-hidden="true">✨</span>
+      <span class="font-display font-semibold text-lg sm:text-xl text-or" aria-hidden="true"><Icon name="sparkles" class="w-5 h-5" /></span>
       <span class="font-display font-medium text-base sm:text-lg">
         Noël dans
         <span id="christmas-countdown" class="font-bold text-or mx-1" aria-live="polite">--</span>
@@ -29,7 +32,7 @@ const CHARIOW_URL = "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
       rel="noopener noreferrer"
       data-cta-position="announcement-bar"
     >
-      <span>🎁 Réserver mon exemplaire à 2 000 FCFA</span>
+      <span><Icon name="gift" class="w-4 h-4 mr-1.5" />Réserver mon exemplaire à {formatPrice(PRICE_PROMO)}</span>
     </a>
   </div>
 </div>

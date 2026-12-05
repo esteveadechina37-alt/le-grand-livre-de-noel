@@ -1,0 +1,67 @@
+---
+// Modules.astro - Les 4 modules avec chiffres clés (conforme au brief)
+import { siteConfig } from '@/config/site';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<section id="modules" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8" aria-labelledby="modules-title">
+  <div class="max-w-7xl mx-auto">
+    <header class="text-center mb-16">
+      <span class="inline-block px-4 py-2 rounded-full bg-vert-sapin/10 text-vert-sapin font-display font-semibold text-sm mb-4">
+        Contenu du livre
+      </span>
+      <h2 id="modules-title" class="font-display font-bold text-rouge-baie text-3xl sm:text-4xl mb-4">
+        4 modules thématiques pour <span class="text-vert-sapin">varier les plaisirs</span>
+      </h2>
+      <p class="text-lg text-text-muted max-w-2xl mx-auto">
+        Chaque module développe des compétences différentes. L'enfant ne s'ennuie jamais, il progresse en s'amusant.
+      </p>
+    </header>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {siteConfig.modules.map((module) => (
+        <article class="group bg-neige rounded-2xl p-6 sm:p-8 shadow-medium hover:shadow-strong transition-all duration-500 border-t-4 border-{module.color} relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-{module.color}/10 rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity" aria-hidden="true"></div>
+          <div class="relative z-10">
+            <div class="w-16 h-16 bg-{module.color}/10 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <Icon name={module.icon} class="w-8 h-8 text-{module.color}" />
+            </div>
+            <h3 class="font-display font-bold text-{module.color} text-xl mb-2">Module {module.id}</h3>
+            <h4 class="font-display font-semibold text-text text-lg mb-3">{module.name}</h4>
+            <p class="text-text-muted text-sm mb-6">{module.description}</p>
+            <div class="flex items-center gap-4 text-sm">
+              <span class="flex items-center gap-1 text-{module.color} font-semibold">
+                <Icon name="file-text" class="w-4 h-4" aria-hidden="true" />
+                {module.pageCount} pages
+              </span>
+              <span class="flex items-center gap-1 text-text-muted">{module.benefits[0]}</span>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Total -->
+    <div class="mt-12 text-center p-6 bg-gradient-to-r from-rouge-baie via-vert-sapin to-or rounded-2xl">
+      <p class="font-display font-bold text-neige text-2xl sm:text-3xl">
+        <span class="text-or">{siteConfig.totalPages} pages</span> au total — <span class="text-or">{siteConfig.modules.length} compétences</span> développées — <span class="text-or">0 écran</span>
+      </p>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center mt-10">
+      <a
+        href={siteConfig.chariowUrl}
+        class="btn btn-primary w-full sm:w-auto text-lg px-8 py-4"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta-position="modules"
+      >
+        <span>
+          <Icon name="gift" class="w-5 h-5 inline mr-2" aria-hidden="true" />
+          J'accède aux 4 modules maintenant
+        </span>
+      </a>
+    </div>
+  </div>
+</section>

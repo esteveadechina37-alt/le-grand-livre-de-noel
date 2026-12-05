@@ -4,6 +4,9 @@
 
 import '../styles/global.css';
 import type { AstroProps } from 'astro';
+import { siteConfig, formatPrice, getChariowUrl, getWhatsAppUrl } from '../config/site';
+import ScrollProgress from '../components/ui/ScrollProgress.astro';
+import ChristmasGarlands from '../components/ui/ChristmasGarlands.astro';
 
 interface Props extends AstroProps {
   title?: string;
@@ -12,15 +15,18 @@ interface Props extends AstroProps {
 }
 
 const {
-  title = "Le Grand Livre de Noël — Cahier de missions pour enfants",
-  description = "Le livre d'activités de Noël ultime pour occuper vos enfants (4-8 ans) pendant les fêtes : écriture, dessin, logique, coloriage. PDF à imprimer chez vous, réimprimable à volonté. Téléchargement immédiat.",
-  ogImage = "/og/og-image.jpg"
+  title = siteConfig.name + " — " + siteConfig.subtitle,
+  description = siteConfig.description,
+  ogImage = siteConfig.ogImage
 } = Astro.props;
 
-const CHARIOW_URL = "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
-const WHATSAPP_NUMBER = "0141506557";
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER.replace(/\s+/g, '')}?text=Bonjour%2C%20je%20souhaite%20des%20infos%20sur%20Le%20Grand%20Livre%20de%20No%C3%ABl`;
-const CHRISTMAS_DATE = "2026-12-25T00:00:00";
+const CHARIOW_URL = siteConfig.chariowUrl;
+const WHATSAPP_URL = siteConfig.whatsappUrl;
+const CHRISTMAS_DATE = siteConfig.christmasDate;
+const PRICE_PROMO = siteConfig.pricePromo;
+const PRICE_NORMAL = siteConfig.priceNormal;
+const FORMATTED_PROMO = formatPrice(PRICE_PROMO);
+const FORMATTED_NORMAL = formatPrice(PRICE_NORMAL);
 ---
 
 <!DOCTYPE html>
@@ -53,9 +59,14 @@ const CHRISTMAS_DATE = "2026-12-25T00:00:00";
     <link rel="preload" as="font" type="font/woff2" crossorigin href="@fontsource/nunito/files/nunito-latin-400.woff2" />
     <link rel="preload" as="font" type="font/woff2" crossorigin href="@fontsource/nunito/files/nunito-latin-600.woff2" />
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Favicon & PWA -->
+    <link rel="icon" type="image/svg+xml" href="/favicon-animated.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-reduced-motion: reduce)" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#c62828" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#c62828" id="theme-color-meta" />
 
     <!-- JSON-LD pour le produit (optionnel, pour SEO) -->
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -71,12 +82,24 @@ const CHRISTMAS_DATE = "2026-12-25T00:00:00";
         "@type": "Offer",
         "url": CHARIOW_URL,
         "priceCurrency": "XOF",
-        "price": "2000",
+        "price": String(siteConfig.pricePromo),
         "availability": "https://schema.org/InStock"
       }
     })} />
   </head>
   <body class="min-h-screen bg-background text-text antialiased">
+    <!-- Barre de progression de scroll (étoiles) -->
+    <ScrollProgress />
+
+    <!-- Guirlandes de Noël animées (CSS) -->
+    <ChristmasGarlands />
+
+    <!-- Arrière-plan de Noël (neige, parallaxe) - slot pour ChristmasBackground -->
+    <slot name="background" />
+
+    <!-- Neige canvas - slot pour SnowfallCanvas -->
+    <slot name="snowfall" />
+
     <!-- Bandeau d'annonce collant (Noël dans X jours) - sera affiché par le composant dédié -->
     <header class="fixed top-0 left-0 right-0 z-50" aria-label="Bandeau d'annonce">
       <slot name="announcement-bar" />
@@ -104,17 +127,17 @@ const CHRISTMAS_DATE = "2026-12-25T00:00:00";
                 <li><a href="#modules" class="hover:text-or transition-colors">Les 4 modules</a></li>
                 <li><a href="#apercu" class="hover:text-or transition-colors">Aperçu du livre</a></li>
                 <li><a href="#faq" class="hover:text-or transition-colors">FAQ</a></li>
-                <li><a href="#contact" class="hover:text-or transition-colors">Contact</a></li>
+                <li><a href={getWhatsAppUrl("Bonjour, je souhaite des infos sur Le Grand Livre de Noël")} class="hover:text-or transition-colors" target="_blank" rel="noopener noreferrer">Contact (WhatsApp)</a></li>
               </ul>
             </nav>
           </div>
           <div>
             <h4 class="font-display font-semibold text-neige mb-4">Légal</h4>
             <ul class="space-y-2 text-sm text-creme">
-              <li><a href="#mentions" class="hover:text-or transition-colors">Mentions légales</a></li>
-              <li><a href="#cgv" class="hover:text-or transition-colors">CGV</a></li>
-              <li><a href="#confidentialite" class="hover:text-or transition-colors">Confidentialité</a></li>
-              <li><a href="#remboursement" class="hover:text-or transition-colors">Politique de remboursement</a></li>
+              <li><a href={siteConfig.chariowUrl + "?page=mentions-legales"} class="hover:text-or transition-colors" target="_blank" rel="noopener noreferrer">Mentions légales</a></li>
+              <li><a href={siteConfig.chariowUrl + "?page=cgv"} class="hover:text-or transition-colors" target="_blank" rel="noopener noreferrer">CGV</a></li>
+              <li><a href={siteConfig.chariowUrl + "?page=confidentialite"} class="hover:text-or transition-colors" target="_blank" rel="noopener noreferrer">Confidentialité</a></li>
+              <li><a href={siteConfig.chariowUrl + "?page=remboursement"} class="hover:text-or transition-colors" target="_blank" rel="noopener noreferrer">Politique de remboursement</a></li>
             </ul>
           </div>
         </div>
@@ -124,6 +147,61 @@ const CHRISTMAS_DATE = "2026-12-25T00:00:00";
         </div>
       </div>
     </footer>
+
+    <!-- Script pour expérience onglet immersif -->
+    <script is:inline>
+      // Animation du titre de l'onglet
+      const originalTitle = document.title;
+      const christmasTitles = [
+        "⭐ Le Grand Livre de Noël",
+        "✨ Le Grand Livre de Noël",
+        "🎄 Le Grand Livre de Noël",
+        "🎁 Le Grand Livre de Noël",
+        "❄️ Le Grand Livre de Noël",
+        "🎅 Le Grand Livre de Noël"
+      ];
+      let titleIndex = 0;
+
+      // Respecter prefers-reduced-motion
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const prefersReducedData = window.matchMedia('(prefers-reduced-data: reduce)').matches || navigator.connection?.saveData;
+
+      if (!prefersReducedMotion && !prefersReducedData) {
+        setInterval(() => {
+          titleIndex = (titleIndex + 1) % christmasTitles.length;
+          document.title = christmasTitles[titleIndex];
+        }, 3000);
+      }
+
+      // Mise à jour dynamique du theme-color selon l'heure (jour/nuit)
+      function updateThemeColor() {
+        const hour = new Date().getHours();
+        const isNight = hour >= 18 || hour < 6;
+        const themeColorMeta = document.getElementById('theme-color-meta');
+        if (themeColorMeta) {
+          themeColorMeta.setAttribute('content', isNight ? '#0f172a' : '#c62828');
+        }
+      }
+
+      // Mise à jour initiale et toutes les minutes
+      updateThemeColor();
+      setInterval(updateThemeColor, 60000);
+
+      // Animation du favicon au survol de l'onglet (quand l'utilisateur revient)
+      let faviconAnimationStarted = false;
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !faviconAnimationStarted && !prefersReducedMotion) {
+          faviconAnimationStarted = true;
+          // Forcer un reflow de l'animation SVG favicon
+          const faviconLink = document.querySelector('link[rel="icon"][href*="favicon-animated"]');
+          if (faviconLink) {
+            const href = faviconLink.href;
+            faviconLink.href = '';
+            faviconLink.href = href;
+          }
+        }
+      });
+    </script>
 
     <!-- Bouton WhatsApp flottant -->
     <a
@@ -142,12 +220,12 @@ const CHRISTMAS_DATE = "2026-12-25T00:00:00";
 
     <!-- Scripts globaux (compte à rebours Noël, barre d'achat mobile) -->
     <script is:inline>
-      // Configuration globale pour les îlots
-      window.CHARIOW_URL = "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
-      window.WHATSAPP_URL = "https://wa.me/0141506557?text=Bonjour%2C%20je%20souhaite%20des%20infos%20sur%20Le%20Grand%20Livre%20de%20No%C3%ABl";
-      window.CHRISTMAS_DATE = "2026-12-25T00:00:00";
-      window.PRICE_PROMO = 2000;
-      window.PRICE_NORMAL = 8000;
+      // Configuration globale pour les îlots (depuis siteConfig centralisé)
+      window.CHARIOW_URL = siteConfig.chariowUrl;
+      window.WHATSAPP_URL = siteConfig.whatsappUrl;
+      window.CHRISTMAS_DATE = siteConfig.christmasDate;
+      window.PRICE_PROMO = siteConfig.pricePromo;
+      window.PRICE_NORMAL = siteConfig.priceNormal;
     </script>
   </body>
 </html>

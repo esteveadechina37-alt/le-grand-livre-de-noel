@@ -1,0 +1,46 @@
+{
+  "name": "Le Grand Livre de Noël",
+  "short_name": "Grand Livre Noël",
+  "description": "Le cahier de missions magique pour occuper vos enfants (4–8 ans) pendant les fêtes : écriture, dessin, logique, coloriage. PDF à imprimer chez vous, réimprimable à volonté.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#c62828",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "fr",
+  "dir": "ltr",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["entertainment", "education", "books"],
+  "shortcuts": [
+    {
+      "name": "Commander maintenant",
+      "short_name": "Commander",
+      "description": "Accéder à l'offre de Noël à 2 000 FCFA",
+      "url": "https://chariow.com/lgn-2026",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Contact WhatsApp",
+      "short_name": "WhatsApp",
+      "description": "Poser une question sur le livre",
+      "url": "https://wa.me/2250700000000?text=Bonjour%2C%20je%20souhaite%20des%20infos%20sur%20Le%20Grand%20Livre%20de%20No%C3%ABl",
+      "icons": [{ "src": "/favicon.svg", "sizes": "192x192" }]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

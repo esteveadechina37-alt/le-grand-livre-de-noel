@@ -1,0 +1,332 @@
+---
+// ScrollProgress.astro - Barre de progression en forme d'étoiles
+// Affiche la progression du scroll avec des étoiles qui se remplissent
+// Respecte prefers-reduced-motion
+---
+
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-value="0" aria-label="Progression de lecture de la page">
+  <div class="scroll-progress-track">
+    <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+  </div>
+  <div class="scroll-progress-stars" id="scroll-progress-stars"></div>
+  <div class="scroll-progress-tooltip" id="scroll-progress-tooltip" aria-hidden="true"></div>
+</div>
+
+<style>
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    z-index: 9999;
+    pointer-events: none;
+  }
+
+  .scroll-progress-track {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #0f172a 0%, #166534 50%, #c62828 100%);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px #0008;
+  }
+
+  .scroll-progress-fill {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #f4b942 0%, #fef08a 50%, #fff 100%);
+    border-radius: 3px;
+    box-shadow:
+      0 0 10px #f4b942,
+      0 0 20px #f4b942,
+      inset 0 1px 2px #fff8;
+    transition: width 0.1s linear;
+    transform-origin: left center;
+  }
+
+  .scroll-progress-stars {
+    position: absolute;
+    top: -8px;
+    left: 0;
+    right: 0;
+    height: 24px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 16px;
+    pointer-events: none;
+  }
+
+  .scroll-progress-star {
+    width: 20px;
+    height: 20px;
+    position: relative;
+    filter: drop-shadow(0 2px 4px #0008);
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+
+  .scroll-progress-star svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .scroll-progress-star .star-bg {
+    fill: #1e293b;
+    stroke: #334155;
+    stroke-width: 0.5;
+    transition: fill 0.3s ease;
+  }
+
+  .scroll-progress-star .star-fill {
+    fill: #f4b942;
+    fill-opacity: 0;
+    transform-origin: center;
+    transform: scale(0);
+    transition: fill-opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .scroll-progress-star .star-glow {
+    fill: #fef08a;
+    fill-opacity: 0;
+    filter: blur(2px);
+    transition: fill-opacity 0.3s ease;
+  }
+
+  .scroll-progress-star.active .star-fill {
+    fill-opacity: 1;
+    transform: scale(1);
+  }
+
+  .scroll-progress-star.active .star-glow {
+    fill-opacity: 0.8;
+  }
+
+  .scroll-progress-star.active .star-bg {
+    fill: #f4b942;
+  }
+
+  .scroll-progress-star.completed {
+    animation: star-complete 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  @keyframes star-complete {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.4) rotate(180deg); filter: drop-shadow(0 0 10px #f4b942); }
+    100% { transform: scale(1) rotate(360deg); }
+  }
+
+  .scroll-progress-tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    padding: 4px 10px;
+    background: #0f172a;
+    color: #fef08a;
+    border: 1px solid #f4b942;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .scroll-progress-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: #f4b942;
+  }
+
+  .scroll-progress:hover .scroll-progress-tooltip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-4px);
+  }
+
+  /* Milestones markers */
+  .scroll-progress-milestone {
+    position: absolute;
+    top: -2px;
+    width: 2px;
+    height: 10px;
+    background: #f4b942;
+    border-radius: 1px;
+    box-shadow: 0 0 6px #f4b942;
+    opacity: 0.6;
+  }
+
+  .scroll-progress-milestone::before {
+    content: attr(data-label);
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 8px;
+    color: #f4b942;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .scroll-progress:hover .scroll-progress-milestone::before {
+    opacity: 1;
+  }
+
+  /* Respecter prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-progress-fill,
+    .scroll-progress-star,
+    .scroll-progress-star .star-fill,
+    .scroll-progress-star .star-glow,
+    .scroll-progress-tooltip {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .scroll-progress-star.completed {
+      animation: none !important;
+    }
+  }
+
+  /* Respecter save-data */
+  @media (prefers-reduced-data: reduce) {
+    .scroll-progress {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedData = window.matchMedia('(prefers-reduced-data: reduce)').matches || navigator.connection?.saveData;
+
+  if (!prefersReducedData) {
+    const progressBar = document.getElementById('scroll-progress');
+    const progressFill = document.getElementById('scroll-progress-fill');
+    const starsContainer = document.getElementById('scroll-progress-stars');
+    const tooltip = document.getElementById('scroll-progress-tooltip');
+
+    if (progressBar && progressFill && starsContainer) {
+      // Configuration des étapes (sections principales)
+      const milestones = [
+        { id: 'hero', label: 'Hero', threshold: 0 },
+        { id: 'video-presentation', label: 'Vidéo 1', threshold: 0.1 },
+        { id: 'probleme-solution', label: 'Problème/Solution', threshold: 0.2 },
+        { id: 'modules', label: 'Modules', threshold: 0.35 },
+        { id: 'reimpression', label: 'Réimpression', threshold: 0.5 },
+        { id: 'apercu', label: 'Aperçu', threshold: 0.6 },
+        { id: 'benefices', label: 'Bénéfices', threshold: 0.7 },
+        { id: 'bonus', label: 'Bonus', threshold: 0.8 },
+        { id: 'video-process', label: 'Processus', threshold: 0.85 },
+        { id: 'offre', label: 'Offre', threshold: 0.9 },
+        { id: 'faq', label: 'FAQ', threshold: 0.95 },
+        { id: 'cta-final', label: 'Commander', threshold: 1.0 }
+      ];
+
+      const NUM_STARS = 12; // Une étoile par milestone principal
+      const STAR_SIZE = 20;
+
+      // Créer les étoiles
+      function createStars() {
+        starsContainer.innerHTML = '';
+
+        for (let i = 0; i < NUM_STARS; i++) {
+          const star = document.createElement('div');
+          star.className = 'scroll-progress-star';
+          star.dataset.index = i;
+          star.innerHTML = `
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <polygon class="star-bg" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              <polygon class="star-glow" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              <polygon class="star-fill" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+            </svg>
+          `;
+          starsContainer.appendChild(star);
+        }
+
+        // Ajouter les marqueurs de milestone
+        milestones.forEach((ms, i) => {
+          if (i === 0 || i === milestones.length - 1) return; // Pas de marqueur pour le début et la fin
+          const marker = document.createElement('div');
+          marker.className = 'scroll-progress-milestone';
+          marker.style.left = `${ms.threshold * 100}%`;
+          marker.dataset.label = ms.label;
+          progressBar.appendChild(marker);
+        });
+      }
+
+      // Mettre à jour la progression
+      function updateProgress() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+        const percent = Math.round(progress * 100);
+
+        // Barre de remplissage
+        progressFill.style.width = `${percent}%`;
+        progressBar.setAttribute('aria-value', percent);
+
+        // Tooltip
+        tooltip.textContent = `${percent}%`;
+
+        // Étoiles
+        const stars = starsContainer.querySelectorAll('.scroll-progress-star');
+        const starsToFill = Math.floor(progress * NUM_STARS);
+
+        stars.forEach((star, index) => {
+          const wasActive = star.classList.contains('active');
+          const isActive = index < starsToFill;
+          const isCompleting = index === starsToFill - 1 && !wasActive && isActive;
+
+          if (isActive) {
+            star.classList.add('active');
+            star.classList.remove('completed');
+          } else {
+            star.classList.remove('active');
+          }
+
+          // Animation de completion
+          if (isCompleting) {
+            star.classList.add('completed');
+            setTimeout(() => star.classList.remove('completed'), 600);
+          }
+        });
+      }
+
+      // Initialisation
+      createStars();
+      updateProgress();
+
+      // Écouteur de scroll avec throttling
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            updateProgress();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+
+      // Gestion du resize
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          createStars();
+          updateProgress();
+        }, 100);
+      });
+    }
+  }
+</script>

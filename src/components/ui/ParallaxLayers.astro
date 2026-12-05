@@ -1,0 +1,318 @@
+---
+// ParallaxLayers.astro - Couches de parallaxe multi-niveaux pour le hero
+// Respecte prefers-reduced-motion
+
+import { siteConfig } from '@/config/site';
+---
+
+<div class="parallax-container" aria-hidden="true" data-parallax>
+  <!-- Couche 1 : Arrière-plan lointain (neige lointaine, aurores) -->
+  <div class="parallax-layer parallax-layer-1" data-depth="0.1" style="--depth: 0.1;">
+    <div class="aurora-borealis" aria-hidden="true"></div>
+    <div class="distant-snow" aria-hidden="true"></div>
+  </div>
+
+  <!-- Couche 2 : Plans moyens (sapins flous, collines) -->
+  <div class="parallax-layer parallax-layer-2" data-depth="0.3" style="--depth: 0.3;">
+    <div class="distant-trees" aria-hidden="true"></div>
+    <div class="hills" aria-hidden="true"></div>
+  </div>
+
+  <!-- Couche 3 : Premiers plans (flocons plus gros, branches) -->
+  <div class="parallax-layer parallax-layer-3" data-depth="0.6" style="--depth: 0.6;">
+    <div class="foreground-snow" aria-hidden="true"></div>
+    <div class="pine-branches" aria-hidden="true"></div>
+  </div>
+
+  <!-- Couche 4 : Éléments décoratifs interactifs (étoiles, guirlandes) -->
+  <div class="parallax-layer parallax-layer-4" data-depth="0.9" style="--depth: 0.9;">
+    <div class="floating-ornaments" aria-hidden="true"></div>
+    <div class="magic-sparkles" aria-hidden="true"></div>
+  </div>
+</div>
+
+<style>
+  .parallax-container {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .parallax-layer {
+    position: absolute;
+    inset: 0;
+    will-change: transform;
+    transition: transform 0.1s linear;
+  }
+
+  /* Aurora boréale animée */
+  .aurora-borealis {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 20%, #c6282840 0%, transparent 60%),
+      radial-gradient(ellipse 60% 40% at 80% 30%, #16653440 0%, transparent 50%),
+      radial-gradient(ellipse 100% 60% at 50% 10%, #f4b94220 0%, transparent 70%);
+    animation: aurora-flow 20s ease-in-out infinite alternate;
+    opacity: 0.6;
+  }
+
+  @keyframes aurora-flow {
+    0% { transform: translateX(-5%) translateY(-3%) scale(1); opacity: 0.4; }
+    25% { transform: translateX(3%) translateY(2%) scale(1.05); opacity: 0.6; }
+    50% { transform: translateX(-2%) translateY(-5%) scale(0.95); opacity: 0.5; }
+    75% { transform: translateX(5%) translateY(3%) scale(1.02); opacity: 0.7; }
+    100% { transform: translateX(-5%) translateY(-3%) scale(1); opacity: 0.4; }
+  }
+
+  /* Neige lointaine */
+  .distant-snow {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 20%, #fff8, 0),
+      radial-gradient(1px 1px at 30% 40%, #fff6, 0),
+      radial-gradient(1px 1px at 50% 60%, #fff4, 0),
+      radial-gradient(1px 1px at 70% 80%, #fff3, 0),
+      radial-gradient(1px 1px at 90% 10%, #fff5, 0);
+    background-size: 200px 200px;
+    animation: distant-snow-drift 60s linear infinite;
+    opacity: 0.4;
+  }
+
+  @keyframes distant-snow-drift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(100px, 200px); }
+  }
+
+  /* Sapins lointains */
+  .distant-trees {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 100 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M50 0 L10 40 L90 40 Z' fill='%23166534' fill-opacity='0.3'/%3E%3Cpath d='M30 40 L10 40 L20 0 Z' fill='%23166534' fill-opacity='0.2'/%3E%3Cpath d='M70 0 L60 40 L80 40 Z' fill='%23166534' fill-opacity='0.25'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 200px 100%;
+    animation: trees-drift 80s linear infinite;
+    opacity: 0.3;
+  }
+
+  @keyframes trees-drift {
+    0% { background-position-x: 0; }
+    100% { background-position-x: 200px; }
+  }
+
+  /* Collines */
+  .hills {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 25%;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cellipse cx='50' cy='50' rx='60' ry='30' fill='%230f172a' fill-opacity='0.4'/%3E%3Cellipse cx='150' cy='50' rx='80' ry='40' fill='%230f172a' fill-opacity='0.3'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 400px 100%;
+    animation: hills-drift 100s linear infinite;
+  }
+
+  @keyframes hills-drift {
+    0% { background-position-x: 0; }
+    100% { background-position-x: 400px; }
+  }
+
+  /* Neige premier plan */
+  .foreground-snow {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 5% 10%, #fff, 0),
+      radial-gradient(2px 2px at 25% 30%, #fff, 0),
+      radial-gradient(1.5px 1.5px at 45% 50%, #fff, 0),
+      radial-gradient(2px 2px at 65% 70%, #fff, 0),
+      radial-gradient(1.5px 1.5px at 85% 20%, #fff, 0),
+      radial-gradient(2px 2px at 15% 80%, #fff, 0),
+      radial-gradient(1.5px 1.5px at 55% 90%, #fff, 0),
+      radial-gradient(2px 2px at 75% 40%, #fff, 0);
+    background-size: 300px 300px;
+    animation: foreground-snow-drift 30s linear infinite;
+    opacity: 0.8;
+  }
+
+  @keyframes foreground-snow-drift {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(50px, 300px); }
+  }
+
+  /* Branches de pin */
+  .pine-branches {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 30%;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 100 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 30 L10 5 L5 15 L15 15 Z M10 25 L10 15 L3 20 L17 20 Z' fill='%23166534' fill-opacity='0.4'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-size: 150px 100%;
+    animation: branches-sway 6s ease-in-out infinite alternate;
+    transform-origin: top center;
+  }
+
+  @keyframes branches-sway {
+    0% { transform: rotate(-1deg); }
+    100% { transform: rotate(1deg); }
+  }
+
+  /* Ornements flottants */
+  .floating-ornaments {
+    position: absolute;
+    inset: 0;
+  }
+
+  .floating-ornaments::before,
+  .floating-ornaments::after {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #f4b942, #c62828);
+    box-shadow: 0 0 20px #c6282880, inset 0 -5px 10px #8b151580;
+    animation: ornament-float 6s ease-in-out infinite;
+  }
+
+  .floating-ornaments::before {
+    top: 20%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .floating-ornaments::after {
+    bottom: 25%;
+    right: 15%;
+    width: 30px;
+    height: 30px;
+    background: radial-gradient(circle at 30% 30%, #fff, #166534);
+    box-shadow: 0 0 15px #16653480, inset 0 -5px 10px #0a3d1e80;
+    animation-delay: 3s;
+    animation-duration: 7s;
+  }
+
+  @keyframes ornament-float {
+    0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+    25% { transform: translateY(-15px) rotate(5deg) scale(1.05); }
+    50% { transform: translateY(5px) rotate(-3deg) scale(0.95); }
+    75% { transform: translateY(-10px) rotate(2deg) scale(1.02); }
+  }
+
+  /* Étincelles magiques */
+  .magic-sparkles {
+    position: absolute;
+    inset: 0;
+  }
+
+  .magic-sparkles::before,
+  .magic-sparkles::after {
+    content: '✦';
+    position: absolute;
+    font-size: 24px;
+    color: #f4b942;
+    text-shadow: 0 0 10px #f4b942, 0 0 20px #c62828;
+    animation: sparkle-twinkle 2s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  .magic-sparkles::before {
+    top: 15%;
+    left: 20%;
+    animation-delay: 0s;
+  }
+
+  .magic-sparkles::after {
+    bottom: 30%;
+    right: 25%;
+    color: #fff;
+    text-shadow: 0 0 10px #fff, 0 0 20px #166534;
+    animation-delay: 1s;
+    animation-duration: 2.5s;
+  }
+
+  @keyframes sparkle-twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.5) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.2) rotate(180deg); }
+  }
+
+  /* Respecter prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .parallax-layer,
+    .aurora-borealis,
+    .distant-snow,
+    .distant-trees,
+    .hills,
+    .foreground-snow,
+    .pine-branches,
+    .floating-ornaments::before,
+    .floating-ornaments::after,
+    .magic-sparkles::before,
+    .magic-sparkles::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .parallax-layer {
+      transform: none !important;
+    }
+  }
+
+  /* Respecter save-data */
+  @media (prefers-reduced-data: reduce) {
+    .parallax-container {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  // Parallaxe au mouvement de la souris (uniquement si pas de reduced-motion)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedData = window.matchMedia('(prefers-reduced-data: reduce)').matches || navigator.connection?.saveData;
+
+  if (!prefersReducedMotion && !prefersReducedData) {
+    const container = document.querySelector('[data-parallax]');
+    const layers = container?.querySelectorAll('.parallax-layer');
+
+    if (container && layers.length) {
+      let mouseX = 0;
+      let mouseY = 0;
+      let currentX = 0;
+      let currentY = 0;
+
+      document.addEventListener('mousemove', (e) => {
+        mouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+        mouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+      });
+
+      function animateParallax() {
+        currentX += (mouseX - currentX) * 0.05;
+        currentY += (mouseY - currentY) * 0.05;
+
+        layers.forEach(layer => {
+          const depth = parseFloat(layer.style.getPropertyValue('--depth')) || 0.1;
+          const x = currentX * 30 * depth;
+          const y = currentY * 30 * depth;
+          layer.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+        });
+
+        requestAnimationFrame(animateParallax);
+      }
+
+      animateParallax();
+    }
+  }
+</script>

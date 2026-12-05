@@ -1,0 +1,1557 @@
+---
+// FlipbookPreview.astro - Aperçu interactif du livre (flipbook)
+// Permet de feuilleter les pages du livre de manière immersive
+// Respecte prefers-reduced-motion et save-data
+
+import { siteConfig } from '../../config/site';
+import Icon from '../../components/ui/Icon.astro';
+---
+
+<div class="flipbook-preview" id="flipbook-preview" role="region" aria-label="Aperçu interactif du livre">
+  <!-- Barre d'outils -->
+  <div class="flipbook-toolbar" role="toolbar" aria-label="Contrôles du flipbook">
+    <button
+      class="flipbook-btn"
+      id="flipbook-prev"
+      aria-label="Page précédente"
+      aria-disabled="true"
+    >
+      <Icon name="chevron-left" class="w-5 h-5" aria-hidden="true" />
+    </button>
+
+    <div class="flipbook-page-indicator" aria-live="polite" aria-atomic="true">
+      <span id="flipbook-current-page">1</span> / <span id="flipbook-total-pages">55</span>
+    </div>
+
+    <button
+      class="flipbook-btn"
+      id="flipbook-next"
+      aria-label="Page suivante"
+    >
+      <Icon name="chevron-right" class="w-5 h-5" aria-hidden="true" />
+    </button>
+
+    <div class="flipbook-divider" aria-hidden="true"></div>
+
+    <button
+      class="flipbook-btn"
+      id="flipbook-zoom-in"
+      aria-label="Zoom avant"
+    >
+      <Icon name="zoom-in" class="w-5 h-5" aria-hidden="true" />
+    </button>
+
+    <button
+      class="flipbook-btn"
+      id="flipbook-zoom-out"
+      aria-label="Zoom arrière"
+      aria-disabled="true"
+    >
+      <Icon name="zoom-out" class="w-5 h-5" aria-hidden="true" />
+    </button>
+
+    <button
+      class="flipbook-btn"
+      id="flipbook-fullscreen"
+      aria-label="Plein écran"
+    >
+      <Icon name="maximize" class="w-5 h-5" aria-hidden="true" />
+    </button>
+
+    <div class="flipbook-divider" aria-hidden="true"></div>
+
+    <button
+      class="flipbook-btn flipbook-btn-sound"
+      id="flipbook-sound"
+      aria-label="Activer les sons de feuilletage"
+      aria-pressed="false"
+    >
+      <Icon name="volume-2" class="w-5 h-5" aria-hidden="true" id="flipbook-sound-icon" />
+      <Icon name="volume-x" class="w-5 h-5 hidden" aria-hidden="true" id="flipbook-mute-icon" />
+    </button>
+
+    <button
+      class="flipbook-btn flipbook-btn-autoplay"
+      id="flipbook-autoplay"
+      aria-label="Lecture automatique"
+      aria-pressed="false"
+    >
+      <Icon name="play" class="w-5 h-5" aria-hidden="true" id="flipbook-play-icon" />
+      <Icon name="pause" class="w-5 h-5 hidden" aria-hidden="true" id="flipbook-pause-icon" />
+    </button>
+  </div>
+
+  <!-- Conteneur du flipbook -->
+  <div class="flipbook-container" id="flipbook-container">
+    <!-- Ombres des pages -->
+    <div class="flipbook-shadows" aria-hidden="true">
+      <div class="flipbook-shadow flipbook-shadow-left"></div>
+      <div class="flipbook-shadow flipbook-shadow-center"></div>
+      <div class="flipbook-shadow flipbook-shadow-right"></div>
+    </div>
+
+    <!-- Pages du livre -->
+    <div class="flipbook-pages" id="flipbook-pages" role="list" aria-label="Pages du livre">
+      <!-- Page 1 : Couverture -->
+      <div class="flipbook-page flipbook-page-cover" data-page="1" role="listitem" aria-label="Page 1 : Couverture">
+        <div class="flipbook-page-content cover-content">
+          <div class="book-cover">
+            <div class="cover-ornament">
+              <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="50" cy="50" r="48" fill="#F4B942" stroke="#C62828" stroke-width="2"/>
+                <path d="M50 20 L60 45 L85 45 L65 60 L75 85 L50 70 L25 85 L35 60 L15 45 L40 45 Z" fill="#C62828"/>
+              </svg>
+            </div>
+            <h3 class="cover-title">Le Grand Livre</h3>
+            <h4 class="cover-subtitle">de Noël</h4>
+            <p class="cover-desc">55 pages d'activités magiques</p>
+            <div class="cover-tags">
+              <span><Icon name="pen-tool" class="w-3 h-3 inline mr-1" /> Écriture</span>
+              <span><Icon name="palette" class="w-3 h-3 inline mr-1" /> Coloriage</span>
+              <span><Icon name="brain" class="w-3 h-3 inline mr-1" /> Logique</span>
+              <span><Icon name="lightbulb" class="w-3 h-3 inline mr-1" /> Dessin</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pages intérieures (échantillon) -->
+      <div class="flipbook-page" data-page="2" role="listitem" aria-label="Page 2 : Sommaire">
+        <div class="flipbook-page-content">
+          <div class="page-header">
+            <span class="page-number">2</span>
+            <h4>Sommaire</h4>
+          </div>
+          <div class="page-content toc-content">
+            <div class="toc-module">
+              <div class="toc-module-header">
+                <span class="toc-module-num">1</span>
+                <h5>Module Écriture & Lecture</h5>
+                <span class="toc-pages">15 pages</span>
+              </div>
+              <ul class="toc-items">
+                <li>Lettre au Père Noël <span class="page-ref">p. 3</span></li>
+                <li>Mots de Noël à compléter <span class="page-ref">p. 5</span></li>
+                <li>Histoire à trous <span class="page-ref">p. 8</span></li>
+                <li>Dictée magique <span class="page-ref">p. 12</span></li>
+                <li>Mon journal de Noël <span class="page-ref">p. 15</span></li>
+              </ul>
+            </div>
+            <div class="toc-module">
+              <div class="toc-module-header">
+                <span class="toc-module-num">2</span>
+                <h5>Module Coloriage & Art</h5>
+                <span class="toc-pages">25 pages</span>
+              </div>
+              <ul class="toc-items">
+                <li>Scènes de Noël <span class="page-ref">p. 17</span></li>
+                <li>Mandalas d'hiver <span class="page-ref">p. 22</span></li>
+                <li>Dessin guidé pas à pas <span class="page-ref">p. 28</span></li>
+                <li>Cartes de vœux <span class="page-ref">p. 35</span></li>
+                <li>Étiquettes cadeaux <span class="page-ref">p. 40</span></li>
+              </ul>
+            </div>
+            <div class="toc-module">
+              <div class="toc-module-header">
+                <span class="toc-module-num">3</span>
+                <h5>Module Logique & Jeux</h5>
+                <span class="toc-pages">7 pages</span>
+              </div>
+              <ul class="toc-items">
+                <li>Labyrinthe du Pôle Nord <span class="page-ref">p. 43</span></li>
+                <li>Différences à trouver <span class="page-ref">p. 45</span></li>
+                <li>Sudoku de Noël <span class="page-ref">p. 47</span></li>
+                <li>Mots mêlés <span class="page-ref">p. 49</span></li>
+              </ul>
+            </div>
+            <div class="toc-module">
+              <div class="toc-module-header">
+                <span class="toc-module-num">4</span>
+                <h5>Module Découverte & Sciences</h5>
+                <span class="toc-pages">6 pages</span>
+              </div>
+              <ul class="toc-items">
+                <li>Animaux de l'Arctique <span class="page-ref">p. 51</span></li>
+                <li>Recette des sablés <span class="page-ref">p. 53</span></li>
+                <li>Expérience glace <span class="page-ref">p. 55</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 3 : Exemple Module 1 -->
+      <div class="flipbook-page" data-page="3" role="listitem" aria-label="Page 3 : Lettre au Père Noël">
+        <div class="flipbook-page-content">
+          <div class="page-header">
+            <span class="page-number">3</span>
+            <h4>Module 1 - Lettre au Père Noël</h4>
+          </div>
+          <div class="page-content activity-preview">
+            <div class="activity-card">
+              <div class="activity-header">
+                <Icon name="pen-tool" class="w-5 h-5 text-vert-sapin" />
+                <span class="activity-type">Écriture guidée</span>
+              </div>
+              <p class="activity-desc">Aide ton enfant à écrire sa première vraie lettre au Père Noël ! Modèle avec phrases à compléter.</p>
+              <div class="activity-preview-content">
+                <div class="letter-preview">
+                  <p>Cher Père Noël,</p>
+                  <p>Cette année, j'ai été <input type="text" placeholder="sage" readonly class="fill-blank" />.</p>
+                  <p>Pour Noël, je voudrais <input type="text" placeholder="..." readonly class="fill-blank" />.</p>
+                  <p>Je promets de <input type="text" placeholder="..." readonly class="fill-blank" />.</p>
+                  <p>Bisous, <input type="text" placeholder="Prénom" readonly class="fill-blank" /></p>
+                </div>
+              </div>
+              <div class="activity-benefits">
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Expression écrite</span>
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Créativité</span>
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Fierté</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 4 : Exemple Module 2 -->
+      <div class="flipbook-page" data-page="4" role="listitem" aria-label="Page 4 : Coloriage scène de Noël">
+        <div class="flipbook-page-content">
+          <div class="page-header">
+            <span class="page-number">4</span>
+            <h4>Module 2 - Scène de Noël à colorier</h4>
+          </div>
+          <div class="page-content activity-preview">
+            <div class="activity-card">
+              <div class="activity-header">
+                <Icon name="palette" class="w-5 h-5 text-or" />
+                <span class="activity-type">Coloriage détaillé</span>
+              </div>
+              <p class="activity-desc">Grande scène de Noël avec sapin, cheminée, cadeaux et lutins. Zones numérotées pour guidage couleur.</p>
+              <div class="activity-preview-content">
+                <div class="coloring-preview">
+                  <svg viewBox="0 0 200 150" class="coloring-svg">
+                    <!-- Sapin -->
+                    <path d="M100 20 L60 80 L140 80 Z" fill="none" stroke="#166534" stroke-width="2" />
+                    <path d="M100 35 L55 90 L145 90 Z" fill="none" stroke="#166534" stroke-width="1.5" />
+                    <path d="M100 50 L50 100 L150 100 Z" fill="none" stroke="#166534" stroke-width="1.5" />
+                    <!-- Tronc -->
+                    <rect x="95" y="100" width="10" height="20" fill="#8B4513" />
+                    <!-- Cadeaux -->
+                    <rect x="40" y="105" width="25" height="20" fill="none" stroke="#C62828" stroke-width="1.5" />
+                    <rect x="135" y="105" width="20" height="20" fill="none" stroke="#F4B942" stroke-width="1.5" />
+                    <!-- Étoiles numérotées -->
+                    <text x="100" y="50" text-anchor="middle" font-size="8" fill="#166534">1</text>
+                    <text x="100" y="75" text-anchor="middle" font-size="8" fill="#166534">2</text>
+                    <text x="100" y="95" text-anchor="middle" font-size="8" fill="#166534">3</text>
+                    <text x="52" y="115" text-anchor="middle" font-size="7" fill="#C62828">4</text>
+                    <text x="145" y="115" text-anchor="middle" font-size="7" fill="#F4B942">5</text>
+                  </svg>
+                  <div class="color-legend">
+                    <span><strong>1-3</strong> Vert sapin</span>
+                    <span><strong>4</strong> Rouge baies</span>
+                    <span><strong>5</strong> Or magique</span>
+                  </div>
+                </div>
+              </div>
+              <div class="activity-benefits">
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Motricité fine</span>
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Concentration</span>
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Repérage couleurs</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 5 : Exemple Module 3 -->
+      <div class="flipbook-page" data-page="5" role="listitem" aria-label="Page 5 : Labyrinthe du Pôle Nord">
+        <div class="flipbook-page-content">
+          <div class="page-header">
+            <span class="page-number">5</span>
+            <h4>Module 3 - Labyrinthe du Pôle Nord</h4>
+          </div>
+          <div class="page-content activity-preview">
+            <div class="activity-card">
+              <div class="activity-header">
+                <Icon name="brain" class="w-5 h-5 text-rouge-baie" />
+                <span class="activity-type">Logique & orientation</span>
+              </div>
+              <p class="activity-desc">Aide le lutin à retrouver le chemin du traîneau du Père Noël avant minuit !</p>
+              <div class="activity-preview-content">
+                <div class="maze-preview">
+                  <svg viewBox="0 0 200 150" class="maze-svg">
+                    <!-- Murs du labyrinthe simplifié -->
+                    <rect x="10" y="10" width="180" height="130" fill="none" stroke="#334155" stroke-width="3" />
+                    <!-- Chemin -->
+                    <path d="M20 20 L20 80 L100 80 L100 120 L180 120" fill="none" stroke="#F4B942" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity="0.3" />
+                    <!-- Départ -->
+                    <circle cx="20" cy="20" r="8" fill="#166534" />
+                    <text x="20" y="24" text-anchor="middle" font-size="8" fill="white">🏁</text>
+                    <!-- Arrivée -->
+                    <circle cx="180" cy="120" r="10" fill="#C62828" />
+                    <text x="180" y="124" text-anchor="middle" font-size="10" fill="white">🎁</text>
+                    <!-- Lutin -->
+                    <circle cx="40" cy="40" r="6" fill="#F4B942" />
+                  </svg>
+                </div>
+              </div>
+              <div class="activity-benefits">
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Résolution problèmes</span>
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Planification</span>
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Persévérance</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 6 : Exemple Module 4 -->
+      <div class="flipbook-page" data-page="6" role="listitem" aria-label="Page 6 : Recette des sablés de Noël">
+        <div class="flipbook-page-content">
+          <div class="page-header">
+            <span class="page-number">6</span>
+            <h4>Module 4 - Recette des sablés magiques</h4>
+          </div>
+          <div class="page-content activity-preview">
+            <div class="activity-card">
+              <div class="activity-header">
+                <Icon name="lightbulb" class="w-5 h-5 text-or" />
+                <span class="activity-type">Découverte & Sciences</span>
+              </div>
+              <p class="activity-desc">Recette simple à faire en famille. Apprendre les mesures, la chimie de la cuisson, la patience.</p>
+              <div class="activity-preview-content">
+                <div class="recipe-preview">
+                  <div class="recipe-ingredients">
+                    <h6>Ingrédients :</h6>
+                    <ul>
+                      <li>250g farine</li>
+                      <li>125g beurre</li>
+                      <li>100g sucre</li>
+                      <li>1 œuf</li>
+                      <li>1 c.à.c cannelle</li>
+                      <li>Pincée de sel</li>
+                    </ul>
+                  </div>
+                  <div class="recipe-steps">
+                    <h6>Étapes :</h6>
+                    <ol>
+                      <li>Mélanger beurre + sucre</li>
+                      <li>Ajouter l'œuf</li>
+                      <li>Incorporer farine + cannelle</li>
+                      <li>Former boule, repos 30min</li>
+                      <li>Étaler, découper formes</li>
+                      <li>Cuire 12min à 180°C</li>
+                    </ol>
+                  </div>
+                </div>
+              </div>
+              <div class="activity-benefits">
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Maths concrètes</span>
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Sciences</span>
+                <span><Icon name="check" class="w-3 h-3 inline mr-1" /> Partage familial</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 7 : Bonus / Dernière page -->
+      <div class="flipbook-page flipbook-page-back" data-page="7" role="listitem" aria-label="Page 7 : Bonus et fin">
+        <div class="flipbook-page-content cover-content">
+          <div class="book-cover back-cover">
+            <div class="back-ornament">
+              <Icon name="gift" class="w-16 h-16 text-or" />
+            </div>
+            <h3 class="cover-title">Et ce n'est pas tout !</h3>
+            <p class="cover-desc">3 bonus exclusifs inclus :</p>
+            <div class="bonus-list">
+              <div class="bonus-item">
+                <Icon name="award" class="w-5 h-5 text-or" />
+                <span>Diplôme du Petit Lutin</span>
+              </div>
+              <div class="bonus-item">
+                <Icon name="mail" class="w-5 h-5 text-vert-sapin" />
+                <span>Carte de vœux à colorier</span>
+              </div>
+              <div class="bonus-item">
+                <Icon name="tag" class="w-5 h-5 text-rouge-baie" />
+                <span>Étiquettes cadeaux personnalisables</span>
+              </div>
+            </div>
+            <div class="back-cta">
+              <p class="text-sm text-text-muted mb-4">Commandez maintenant et recevez tout immédiatement</p>
+              <a href={siteConfig.chariowUrl} target="_blank" rel="noopener noreferrer" class="btn btn-gift inline-flex">
+                <Icon name="gift" class="w-4 h-4 inline mr-2" />
+                Je veux le Grand Livre de Noël
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicateurs de navigation latéraux -->
+    <button class="flipbook-nav flipbook-nav-left" id="flipbook-nav-left" aria-label="Page précédente" hidden>
+      <Icon name="chevron-left" class="w-6 h-6" aria-hidden="true" />
+    </button>
+    <button class="flipbook-nav flipbook-nav-right" id="flipbook-nav-right" aria-label="Page suivante">
+      <Icon name="chevron-right" class="w-6 h-6" aria-hidden="true" />
+    </button>
+  </div>
+
+  <!-- Miniature navigation (thumbnails) -->
+  <div class="flipbook-thumbnails" id="flipbook-thumbnails" role="tablist" aria-label="Miniatures des pages" hidden>
+    <div class="flipbook-thumbnails-track">
+      <!-- Généré dynamiquement -->
+    </div>
+  </div>
+
+  <!-- Overlay plein écran -->
+  <div class="flipbook-fullscreen-overlay" id="flipbook-fullscreen-overlay" hidden>
+    <button class="flipbook-fs-close" id="flipbook-fs-close" aria-label="Quitter le plein écran">
+      <Icon name="minimize" class="w-6 h-6" aria-hidden="true" />
+    </button>
+  </div>
+</div>
+
+<style>
+  /* ===== CONTENEUR PRINCIPAL ===== */
+  .flipbook-preview {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  /* ===== BARRE D'OUTILS ===== */
+  .flipbook-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid #334155;
+    border-radius: 12px 12px 0 0;
+    box-shadow: 0 4px 20px #0006, inset 0 1px 0 #fff1;
+    flex-wrap: wrap;
+  }
+
+  .flipbook-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .flipbook-btn:hover:not(:disabled) {
+    background: #334155;
+    border-color: #f4b942;
+    color: #fef08a;
+    transform: translateY(-1px);
+  }
+
+  .flipbook-btn:active:not(:disabled) {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .flipbook-btn:disabled,
+  .flipbook-btn[aria-disabled="true"] {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .flipbook-btn[aria-pressed="true"] {
+    background: #f4b942;
+    border-color: #f4b942;
+    color: #0f172a;
+  }
+
+  .flipbook-divider {
+    width: 1px;
+    height: 24px;
+    background: #334155;
+    margin: 0 4px;
+  }
+
+  .flipbook-page-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0 12px;
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+    color: #fef08a;
+    min-width: 80px;
+    justify-content: center;
+  }
+
+  #flipbook-current-page {
+    color: #f4b942;
+    font-size: 1.1em;
+  }
+
+  /* ===== CONTENEUR FLIPBOOK ===== */
+  .flipbook-container {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    perspective: 2000px;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
+    box-shadow:
+      0 25px 50px -12px #0008,
+      0 0 0 1px #334155,
+      inset 0 -1px 0 #fff1;
+    background: #0f172a;
+  }
+
+  /* Ombres réalistes */
+  .flipbook-shadows {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .flipbook-shadow {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .flipbook-shadow-left {
+    left: 0;
+    background: linear-gradient(90deg, #0006 0%, transparent 100%);
+  }
+
+  .flipbook-shadow-center {
+    left: 25%;
+    right: 25%;
+    background: linear-gradient(180deg, transparent 40%, #0003 100%);
+  }
+
+  .flipbook-shadow-right {
+    right: 0;
+    background: linear-gradient(270deg, #0006 0%, transparent 100%);
+  }
+
+  .flipbook-container.flipping .flipbook-shadow-left,
+  .flipbook-container.flipping .flipbook-shadow-right {
+    opacity: 1;
+  }
+
+  /* ===== PAGES ===== */
+  .flipbook-pages {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+  }
+
+  .flipbook-page {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1), z-index 0s 0.8s;
+    backface-visibility: hidden;
+  }
+
+  .flipbook-page:nth-child(odd) {
+    z-index: 10;
+  }
+
+  .flipbook-page:nth-child(even) {
+    left: 50%;
+    transform-origin: right center;
+    transform: rotateY(-180deg);
+    z-index: 5;
+  }
+
+  .flipbook-page.turned {
+    transform: rotateY(-180deg);
+    z-index: 1;
+  }
+
+  .flipbook-page.turned:nth-child(even) {
+    transform: rotateY(0deg);
+    z-index: 15;
+  }
+
+  .flipbook-page-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 40px;
+    background: linear-gradient(135deg, #fffef7 0%, #fff8ed 100%);
+    box-shadow: inset 0 0 40px #0001;
+  }
+
+  .flipbook-page:nth-child(even) .flipbook-page-content {
+    background: linear-gradient(135deg, #fff8ed 0%, #fffef7 100%);
+  }
+
+  /* Relief de la tranche */
+  .flipbook-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(90deg, #e5e7eb 0%, #d1d5db 50%, #e5e7eb 100%);
+    box-shadow: 2px 0 8px #0002;
+    z-index: 20;
+  }
+
+  .flipbook-page:nth-child(odd)::before {
+    right: 0;
+  }
+
+  .flipbook-page:nth-child(even)::before {
+    left: 0;
+  }
+
+  /* Couverture */
+  .flipbook-page-cover {
+    z-index: 20 !important;
+  }
+
+  .flipbook-page-cover .flipbook-page-content {
+    background: linear-gradient(135deg, #c62828 0%, #991b1b 50%, #166534 100%);
+    color: #fffef7;
+  }
+
+  .cover-content {
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cover-ornament {
+    filter: drop-shadow(0 8px 24px #c6282880);
+    animation: cover-pulse 3s ease-in-out infinite;
+  }
+
+  @keyframes cover-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .cover-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    text-shadow: 0 4px 20px #0006;
+    margin-top: 16px;
+  }
+
+  .cover-subtitle {
+    font-family: 'Fredoka', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: #fef08a;
+    text-shadow: 0 2px 10px #f4b94280;
+  }
+
+  .cover-desc {
+    font-size: 1.1rem;
+    color: #fffef7cc;
+    margin-top: 8px;
+  }
+
+  .cover-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 24px;
+  }
+
+  .cover-tags span {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    background: #fff2;
+    border: 1px solid #fff3;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: #fffef7;
+  }
+
+  .back-cover .cover-title {
+    color: #fef08a;
+  }
+
+  .back-ornament {
+    animation: back-pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes back-pulse {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50% { transform: scale(1.1) rotate(5deg); }
+  }
+
+  .bonus-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin: 24px 0;
+    text-align: left;
+    max-width: 280px;
+  }
+
+  .bonus-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #fff2;
+    border: 1px solid #fff3;
+    border-radius: 12px;
+    font-weight: 600;
+    color: #fffef7;
+    transition: all 0.2s;
+  }
+
+  .bonus-item:hover {
+    background: #fff3;
+    transform: translateX(4px);
+  }
+
+  .back-cta {
+    margin-top: 16px;
+  }
+
+  /* ===== CONTENU DES PAGES ===== */
+  .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #f4b942;
+  }
+
+  .page-number {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: #f4b942;
+    text-shadow: 0 2px 8px #f4b94240;
+  }
+
+  .page-header h4 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.5rem;
+    color: #0f172a;
+    flex: 1;
+    text-align: center;
+  }
+
+  .page-content {
+    flex: 1;
+    overflow-y: auto;
+  }
+
+  /* Table des matières */
+  .toc-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .toc-module {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .toc-module-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .toc-module-num {
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, #f4b942, #c62828);
+    color: #0f172a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+
+  .toc-module-header h5 {
+    flex: 1;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    color: #0f172a;
+  }
+
+  .toc-pages {
+    font-size: 0.85rem;
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  .toc-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 8px;
+  }
+
+  .toc-items li {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 10px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    color: #334155;
+    transition: all 0.2s;
+  }
+
+  .toc-items li:hover {
+    border-color: #f4b942;
+    background: #fffef7;
+  }
+
+  .page-ref {
+    color: #f4b942;
+    font-weight: 700;
+  }
+
+  /* Aperçus d'activités */
+  .activity-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .activity-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+  }
+
+  .activity-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .activity-type {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .activity-desc {
+    color: #475569;
+    line-height: 1.6;
+    margin-bottom: 16px;
+  }
+
+  .activity-preview-content {
+    margin-bottom: 16px;
+  }
+
+  .letter-preview {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+    font-family: 'Nunito', sans-serif;
+    line-height: 2;
+    color: #334155;
+  }
+
+  .fill-blank {
+    border: none;
+    border-bottom: 2px dashed #f4b942;
+    background: transparent;
+    color: #c62828;
+    font-weight: 600;
+    padding: 0 4px;
+    width: 80px;
+  }
+
+  .coloring-preview,
+  .maze-preview,
+  .recipe-preview {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 16px;
+  }
+
+  .coloring-svg,
+  .maze-svg {
+    width: 100%;
+    height: auto;
+    max-height: 200px;
+  }
+
+  .color-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    color: #475569;
+  }
+
+  .recipe-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .recipe-ingredients h6,
+  .recipe-steps h6 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 1rem;
+    color: #0f172a;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f4b942;
+  }
+
+  .recipe-ingredients ul,
+  .recipe-steps ol {
+    margin: 0;
+    padding-left: 20px;
+  }
+
+  .recipe-ingredients li,
+  .recipe-steps li {
+    font-size: 0.85rem;
+    color: #334155;
+    line-height: 1.8;
+  }
+
+  .activity-benefits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .activity-benefits span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 0.75rem;
+    color: #166534;
+    background: #dcfce7;
+    padding: 4px 10px;
+    border-radius: 12px;
+  }
+
+  /* ===== NAVIGATION LATÉRALE ===== */
+  .flipbook-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid #334155;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fef08a;
+    cursor: pointer;
+    box-shadow: 0 8px 24px #0008;
+    transition: all 0.2s;
+    z-index: 30;
+  }
+
+  .flipbook-nav:hover {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    border-color: #f4b942;
+    color: #fff;
+    transform: translateY(-50%) scale(1.1);
+  }
+
+  .flipbook-nav-left { left: 16px; }
+  .flipbook-nav-right { right: 16px; }
+
+  /* ===== MINIATURES ===== */
+  .flipbook-thumbnails {
+    position: absolute;
+    bottom: -80px;
+    left: 0;
+    right: 0;
+    height: 70px;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border: 1px solid #334155;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 8px;
+    overflow: hidden;
+  }
+
+  .flipbook-thumbnails-track {
+    display: flex;
+    gap: 8px;
+    height: 100%;
+    overflow-x: auto;
+    padding: 4px;
+    scroll-snap-type: x mandatory;
+  }
+
+  .flipbook-thumb {
+    flex: 0 0 60px;
+    height: 100%;
+    background: #fff;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    scroll-snap-align: center;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .flipbook-thumb:hover {
+    border-color: #f4b942;
+    transform: scale(1.05);
+  }
+
+  .flipbook-thumb.active {
+    border-color: #f4b942;
+    box-shadow: 0 0 0 2px #f4b94260;
+  }
+
+  .flipbook-thumb::after {
+    content: attr(data-page);
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: #64748b;
+    background: #fff;
+    padding: 1px 4px;
+    border-radius: 4px;
+  }
+
+  /* ===== PLEIN ÉCRAN ===== */
+  .flipbook-fullscreen-overlay {
+    position: fixed;
+    inset: 0;
+    background: #000f;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flipbook-fs-close {
+    position: absolute;
+    top: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    border: 1px solid #475569;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fef08a;
+    cursor: pointer;
+    box-shadow: 0 8px 24px #0008;
+    transition: all 0.2s;
+    z-index: 10000;
+  }
+
+  .flipbook-fs-close:hover {
+    border-color: #ef4444;
+    color: #fecaca;
+    transform: scale(1.1);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    .flipbook-container {
+      aspect-ratio: 3 / 4;
+    }
+
+    .flipbook-page-content {
+      padding: 24px;
+    }
+
+    .flipbook-toolbar {
+      gap: 4px;
+      padding: 8px 12px;
+    }
+
+    .flipbook-btn {
+      width: 36px;
+      height: 36px;
+    }
+
+    .flipbook-nav {
+      width: 44px;
+      height: 44px;
+    }
+
+    .flipbook-nav-left { left: 8px; }
+    .flipbook-nav-right { right: 8px; }
+
+    .recipe-preview {
+      grid-template-columns: 1fr;
+    }
+
+    .toc-items {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .flipbook-page-content {
+      padding: 16px;
+    }
+
+    .cover-title { font-size: 1.5rem; }
+    .cover-subtitle { font-size: 1.25rem; }
+  }
+
+  /* ===== REDUCED MOTION ===== */
+  @media (prefers-reduced-motion: reduce) {
+    .flipbook-page,
+    .cover-ornament,
+    .back-ornament,
+    .flipbook-shadow,
+    .flipbook-nav,
+    .flipbook-btn {
+      transition: none !important;
+      animation: none !important;
+    }
+
+    .flipbook-page {
+      transition: transform 0s !important;
+    }
+  }
+
+  /* ===== SAVE DATA ===== */
+  @media (prefers-reduced-data: reduce) {
+    .flipbook-preview {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const prefersReducedData = window.matchMedia('(prefers-reduced-data: reduce)').matches || navigator.connection?.saveData;
+
+  if (!prefersReducedData) {
+    class FlipbookPreview {
+      constructor(container) {
+        this.container = container;
+        this.pages = container.querySelector('.flipbook-pages');
+        this.pageElements = Array.from(container.querySelectorAll('.flipbook-page'));
+        this.currentPage = 1;
+        this.totalPages = this.pageElements.length;
+        this.isFlipping = false;
+        this.autoPlayInterval = null;
+        this.soundEnabled = false;
+        this.isFullscreen = false;
+
+        // DOM elements
+        this.prevBtn = container.querySelector('#flipbook-prev');
+        this.nextBtn = container.querySelector('#flipbook-next');
+        this.zoomInBtn = container.querySelector('#flipbook-zoom-in');
+        this.zoomOutBtn = container.querySelector('#flipbook-zoom-out');
+        this.fsBtn = container.querySelector('#flipbook-fullscreen');
+        this.soundBtn = container.querySelector('#flipbook-sound');
+        this.autoPlayBtn = container.querySelector('#flipbook-autoplay');
+        this.navLeft = container.querySelector('#flipbook-nav-left');
+        this.navRight = container.querySelector('#flipbook-nav-right');
+        this.currentPageEl = container.querySelector('#flipbook-current-page');
+        this.totalPagesEl = container.querySelector('#flipbook-total-pages');
+        this.fsOverlay = container.querySelector('#flipbook-fullscreen-overlay');
+        this.fsClose = container.querySelector('#flipbook-fs-close');
+        this.thumbnailsTrack = container.querySelector('.flipbook-thumbnails-track');
+
+        this.init();
+      }
+
+      init() {
+        this.totalPagesEl.textContent = this.totalPages;
+        this.createThumbnails();
+        this.bindEvents();
+        this.updateUI();
+
+        // Show nav buttons on desktop
+        if (window.innerWidth > 768) {
+          this.navLeft.hidden = false;
+          this.navRight.hidden = false;
+        }
+      }
+
+      createThumbnails() {
+        this.pageElements.forEach((page, index) => {
+          const thumb = document.createElement('div');
+          thumb.className = 'flipbook-thumb' + (index === 0 ? ' active' : '');
+          thumb.dataset.page = index + 1;
+          thumb.setAttribute('role', 'tab');
+          thumb.setAttribute('aria-label', `Page ${index + 1}`);
+          thumb.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+          thumb.addEventListener('click', () => this.goToPage(index + 1));
+          this.thumbnailsTrack.appendChild(thumb);
+        });
+      }
+
+      bindEvents() {
+        // Toolbar buttons
+        this.prevBtn?.addEventListener('click', () => this.prevPage());
+        this.nextBtn?.addEventListener('click', () => this.nextPage());
+        this.zoomInBtn?.addEventListener('click', () => this.zoomIn());
+        this.zoomOutBtn?.addEventListener('click', () => this.zoomOut());
+        this.fsBtn?.addEventListener('click', () => this.toggleFullscreen());
+        this.soundBtn?.addEventListener('click', () => this.toggleSound());
+        this.autoPlayBtn?.addEventListener('click', () => this.toggleAutoPlay());
+
+        // Navigation buttons
+        this.navLeft?.addEventListener('click', () => this.prevPage());
+        this.navRight?.addEventListener('click', () => this.nextPage());
+
+        // Fullscreen
+        this.fsClose?.addEventListener('click', () => this.exitFullscreen());
+        this.fsOverlay?.addEventListener('click', (e) => {
+          if (e.target === this.fsOverlay) this.exitFullscreen();
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => this.handleKeydown(e));
+
+        // Touch/swipe support
+        this.bindTouchEvents();
+
+        // Window resize
+        window.addEventListener('resize', () => this.handleResize());
+      }
+
+      handleKeydown(e) {
+        if (this.isFullscreen || this.container.matches(':hover')) {
+          switch (e.key) {
+            case 'ArrowLeft':
+              e.preventDefault();
+              this.prevPage();
+              break;
+            case 'ArrowRight':
+              e.preventDefault();
+              this.nextPage();
+              break;
+            case 'Escape':
+              if (this.isFullscreen) this.exitFullscreen();
+              break;
+            case 'f':
+            case 'F':
+              if (e.ctrlKey || e.metaKey) return;
+              e.preventDefault();
+              this.toggleFullscreen();
+              break;
+            case ' ':
+              if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+              e.preventDefault();
+              this.toggleAutoPlay();
+              break;
+          }
+        }
+      }
+
+      bindTouchEvents() {
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        this.container.addEventListener('touchstart', (e) => {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        this.container.addEventListener('touchend', (e) => {
+          const touchEndX = e.changedTouches[0].clientX;
+          const touchEndY = e.changedTouches[0].clientY;
+          const diffX = touchStartX - touchEndX;
+          const diffY = touchStartY - touchEndY;
+
+          // Swipe horizontal (plus que vertical)
+          if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 50) {
+            if (diffX > 0) {
+              this.nextPage();
+            } else {
+              this.prevPage();
+            }
+          }
+        }, { passive: true });
+      }
+
+      handleResize() {
+        const showNav = window.innerWidth > 768;
+        this.navLeft.hidden = !showNav;
+        this.navRight.hidden = !showNav;
+      }
+
+      async flipPage(direction) {
+        if (this.isFlipping || prefersReducedMotion) return;
+
+        this.isFlipping = true;
+        this.container.classList.add('flipping');
+
+        const pageIndex = this.currentPage - 1;
+        const pageEl = this.pageElements[pageIndex];
+
+        if (direction === 'next') {
+          pageEl.classList.add('turned');
+        } else {
+          const prevPageEl = this.pageElements[pageIndex - 1];
+          if (prevPageEl) prevPageEl.classList.remove('turned');
+        }
+
+        // Son de feuilletage
+        if (this.soundEnabled) {
+          this.playFlipSound();
+        }
+
+        // Durée de l'animation
+        const duration = prefersReducedMotion ? 0 : 800;
+
+        setTimeout(() => {
+          this.isFlipping = false;
+          this.container.classList.remove('flipping');
+          this.updateUI();
+        }, duration);
+      }
+
+      nextPage() {
+        if (this.currentPage < this.totalPages) {
+          this.currentPage++;
+          this.flipPage('next');
+        }
+      }
+
+      prevPage() {
+        if (this.currentPage > 1) {
+          this.currentPage--;
+          this.flipPage('prev');
+        }
+      }
+
+      goToPage(pageNum) {
+        if (pageNum < 1 || pageNum > this.totalPages || pageNum === this.currentPage) return;
+
+        const direction = pageNum > this.currentPage ? 'next' : 'prev';
+        const steps = Math.abs(pageNum - this.currentPage);
+
+        // Pour les sauts multiples, on anime rapidement
+        this.currentPage = pageNum;
+
+        // Mettre à jour toutes les pages
+        this.pageElements.forEach((page, index) => {
+          const pageNum = index + 1;
+          if (direction === 'next') {
+            page.classList.toggle('turned', pageNum < this.currentPage);
+          } else {
+            page.classList.toggle('turned', pageNum < this.currentPage);
+          }
+        });
+
+        if (this.soundEnabled) this.playFlipSound();
+        this.updateUI();
+      }
+
+      playFlipSound() {
+        // Générer un son de feuilletage via Web Audio API
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(200, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(100, ctx.currentTime + 0.15);
+
+          gain.gain.setValueAtTime(0.1, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.2);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start();
+          osc.stop(ctx.currentTime + 0.2);
+        } catch (e) {
+          // Audio context might be blocked
+        }
+      }
+
+      zoomIn() {
+        this.container.style.transform = 'scale(1.2)';
+        this.container.style.transformOrigin = 'center center';
+        this.zoomInBtn.setAttribute('aria-disabled', 'true');
+        this.zoomOutBtn.setAttribute('aria-disabled', 'false');
+      }
+
+      zoomOut() {
+        this.container.style.transform = 'scale(1)';
+        this.zoomInBtn.setAttribute('aria-disabled', 'false');
+        this.zoomOutBtn.setAttribute('aria-disabled', 'true');
+      }
+
+      toggleFullscreen() {
+        if (this.isFullscreen) {
+          this.exitFullscreen();
+        } else {
+          this.enterFullscreen();
+        }
+      }
+
+      enterFullscreen() {
+        this.isFullscreen = true;
+        this.fsOverlay.hidden = false;
+        document.body.style.overflow = 'hidden';
+
+        // Clone le flipbook dans l'overlay
+        const clone = this.container.cloneNode(true);
+        clone.id = 'flipbook-fs-clone';
+        clone.style.position = 'relative';
+        clone.style.maxWidth = '90vw';
+        clone.style.maxHeight = '90vh';
+        clone.style.transform = 'none';
+        this.fsOverlay.appendChild(clone);
+
+        // Réinitialiser les événements sur le clone
+        this.setupCloneEvents(clone);
+
+        this.fsBtn.setAttribute('aria-pressed', 'true');
+        this.fsBtn.querySelector('#flipbook-maximize-icon')?.classList.add('hidden');
+        this.fsBtn.querySelector('#flipbook-minimize-icon')?.classList.remove('hidden');
+      }
+
+      exitFullscreen() {
+        this.isFullscreen = false;
+        this.fsOverlay.hidden = true;
+        document.body.style.overflow = '';
+
+        const clone = this.fsOverlay.querySelector('#flipbook-fs-clone');
+        if (clone) clone.remove();
+
+        this.fsBtn.setAttribute('aria-pressed', 'false');
+      }
+
+      setupCloneEvents(clone) {
+        const prevBtn = clone.querySelector('#flipbook-prev');
+        const nextBtn = clone.querySelector('#flipbook-next');
+        const navLeft = clone.querySelector('#flipbook-nav-left');
+        const navRight = clone.querySelector('#flipbook-nav-right');
+
+        prevBtn?.addEventListener('click', () => this.prevPage());
+        nextBtn?.addEventListener('click', () => this.nextPage());
+        navLeft?.addEventListener('click', () => this.prevPage());
+        navRight?.addEventListener('click', () => this.nextPage());
+      }
+
+      toggleSound() {
+        this.soundEnabled = !this.soundEnabled;
+        this.soundBtn.setAttribute('aria-pressed', this.soundEnabled);
+        this.soundBtn.querySelector('#flipbook-sound-icon').classList.toggle('hidden', this.soundEnabled);
+        this.soundBtn.querySelector('#flipbook-mute-icon').classList.toggle('hidden', !this.soundEnabled);
+
+        // Demander permission audio context au premier clic
+        if (this.soundEnabled) {
+          this.playFlipSound();
+        }
+      }
+
+      toggleAutoPlay() {
+        if (this.autoPlayInterval) {
+          clearInterval(this.autoPlayInterval);
+          this.autoPlayInterval = null;
+          this.autoPlayBtn.setAttribute('aria-pressed', 'false');
+          this.autoPlayBtn.querySelector('#flipbook-play-icon').classList.remove('hidden');
+          this.autoPlayBtn.querySelector('#flipbook-pause-icon').classList.add('hidden');
+        } else {
+          this.autoPlayBtn.setAttribute('aria-pressed', 'true');
+          this.autoPlayBtn.querySelector('#flipbook-play-icon').classList.add('hidden');
+          this.autoPlayBtn.querySelector('#flipbook-pause-icon').classList.remove('hidden');
+
+          this.autoPlayInterval = setInterval(() => {
+            if (this.currentPage >= this.totalPages) {
+              this.goToPage(1);
+            } else {
+              this.nextPage();
+            }
+          }, 3000);
+        }
+      }
+
+      updateUI() {
+        // Page indicator
+        this.currentPageEl.textContent = this.currentPage;
+
+        // Prev/Next buttons
+        this.prevBtn.setAttribute('aria-disabled', this.currentPage === 1);
+        this.nextBtn.setAttribute('aria-disabled', this.currentPage === this.totalPages);
+
+        // Navigation buttons
+        this.navLeft.setAttribute('aria-disabled', this.currentPage === 1);
+        this.navRight.setAttribute('aria-disabled', this.currentPage === this.totalPages);
+
+        // Thumbnails
+        const thumbs = this.thumbnailsTrack.querySelectorAll('.flipbook-thumb');
+        thumbs.forEach((thumb, index) => {
+          const isActive = index + 1 === this.currentPage;
+          thumb.classList.toggle('active', isActive);
+          thumb.setAttribute('aria-selected', isActive);
+        });
+
+        // Scroll thumbnail into view
+        const activeThumb = this.thumbnailsTrack.querySelector('.flipbook-thumb.active');
+        if (activeThumb) {
+          activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+        }
+      }
+    }
+
+    // Initialisation
+    document.querySelectorAll('.flipbook-preview').forEach(el => {
+      new FlipbookPreview(el);
+    });
+  }
+</script>

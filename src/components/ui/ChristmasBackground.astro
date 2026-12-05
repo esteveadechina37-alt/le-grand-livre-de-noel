@@ -1,0 +1,108 @@
+---
+// ChristmasBackground.astro - Arrière-plan de Noël avec parallaxe légère
+// Utilise les 5 images de fond en couches superposées
+---
+
+<div class="christmas-bg" aria-hidden="true">
+  <!-- Couche 1 : Fond de base (bleu nuit avec gradient) -->
+  <div class="bg-layer bg-layer-1" style="background-image: url('/assets/backgrounds/bg1.jpg');"></div>
+
+  <!-- Couche 2 : Sapins/lumière lointaine -->
+  <div class="bg-layer bg-layer-2" style="background-image: url('/assets/backgrounds/bg2.jpg');"></div>
+
+  <!-- Couche 3 : Éléments mi-distance -->
+  <div class="bg-layer bg-layer-3" style="background-image: url('/assets/backgrounds/bg3.jpg');"></div>
+
+  <!-- Couche 4 : Éléments rapprochés (branches, décorations) -->
+  <div class="bg-layer bg-layer-4" style="background-image: url('/assets/backgrounds/bg4.jpg');"></div>
+
+  <!-- Couche 5 : Premier plan (flocons gros, branches) -->
+  <div class="bg-layer bg-layer-5" style="background-image: url('/assets/backgrounds/bg5.jpg');"></div>
+
+  <!-- Overlay de couleur pour unifier et lisibilité texte -->
+  <div class="bg-overlay" aria-hidden="true"></div>
+</div>
+
+<style>
+  .christmas-bg {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+  }
+
+  .bg-layer {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    will-change: transform;
+    transition: transform 0.1s linear;
+  }
+
+  /* Vitesses de parallaxe différentes par couche */
+  .bg-layer-1 { transform: translateZ(0) scale(1.1); }      /* Arrière-plan - bouge le moins */
+  .bg-layer-2 { transform: translateZ(0) scale(1.08); }
+  .bg-layer-3 { transform: translateZ(0) scale(1.06); }
+  .bg-layer-4 { transform: translateZ(0) scale(1.04); }
+  .bg-layer-5 { transform: translateZ(0) scale(1.02); }      /* Premier plan - bouge le plus */
+
+  .bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      180deg,
+      rgba(11, 27, 58, 0.85) 0%,
+      rgba(11, 27, 58, 0.65) 40%,
+      rgba(27, 94, 59, 0.55) 70%,
+      rgba(198, 40, 40, 0.35) 100%
+    );
+    pointer-events: none;
+  }
+
+  /* Respecter prefers-reduced-motion */
+  @media (prefers-reduced-motion: reduce) {
+    .bg-layer {
+      transition: none;
+      transform: none !important;
+    }
+  }
+
+  /* Mobile : réduire l'effet parallaxe pour performance */
+  @media (max-width: 768px) {
+    .bg-layer-1 { transform: scale(1.05); }
+    .bg-layer-2 { transform: scale(1.04); }
+    .bg-layer-3 { transform: scale(1.03); }
+    .bg-layer-4 { transform: scale(1.02); }
+    .bg-layer-5 { transform: scale(1.01); }
+  }
+</style>
+
+<script>
+  // Parallaxe légère au scroll (désactivé sur mobile bas de gamme)
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isMobile = window.innerWidth < 768;
+  const isLowEnd = navigator.hardwareConcurrency <= 4 || navigator.deviceMemory <= 4;
+
+  if (!prefersReducedMotion && !isMobile && !isLowEnd) {
+    const layers = document.querySelectorAll('.bg-layer');
+
+    let ticking = false;
+    function onScroll() {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          const scrollY = window.scrollY;
+          layers.forEach((layer, i) => {
+            const speed = 0.02 + i * 0.015; // 0.02, 0.035, 0.05, 0.065, 0.08
+            layer.style.transform = `translate3d(0, ${scrollY * speed}px, 0) scale(${1.1 - i * 0.02})`;
+          });
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>

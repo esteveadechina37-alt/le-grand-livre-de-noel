@@ -1,39 +1,286 @@
 ---
-// src/pages/index.astro
-// Page "bientôt disponible" initiale (étape 0)
+// src/pages/index.astro - Page de vente complète avec 14 sections
+// Étape 1 : Fondations design + Sections Hero, Vidéo 1, Problème/Solution, Modules, Réimpression
 
 import Base from '../layouts/Base.astro';
 import AnnouncementBar from '../components/ui/AnnouncementBar.astro';
 import CountdownTimer from '../components/ui/CountdownTimer.astro';
 import MobileStickyBar from '../components/ui/MobileStickyBar.astro';
+import ChristmasBackground from '../components/ui/ChristmasBackground.astro';
+import SnowfallCanvas from '../components/ui/SnowfallCanvas.astro';
+import Hero from '../components/sections/Hero.astro';
+import VideoSection from '../components/sections/VideoSection.astro';
+import ProblemSolution from '../components/sections/ProblemSolution.astro';
+import Modules from '../components/sections/Modules.astro';
+import Reprinting from '../components/sections/Reprinting.astro';
+import { siteConfig, formatPrice } from '../config/site';
+import Icon from '../components/ui/Icon.astro';
+import MusicBoxAmbiance from '../components/ui/MusicBoxAmbiance.astro';
 ---
 
 <Base>
+  <!-- Arrière-plan de Noël + Neige (slots dans Base.astro) -->
+  <ChristmasBackground slot="background" />
+  <SnowfallCanvas slot="snowfall" />
+
   <AnnouncementBar slot="announcement-bar" />
+  <MusicBoxAmbiance />
+    <!-- Section 1 : Hero -->
+    <Hero />
 
-  <section class="min-h-screen flex flex-col items-center justify-center p-4 text-center">
-    <div class="animate-float mb-8">
-      <svg width="120" height="120" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="50" cy="50" r="48" fill="#F4B942" stroke="#C62828" stroke-width="2"/>
-        <path d="M50 20 L60 45 L85 45 L65 60 L75 85 L50 70 L25 85 L35 60 L15 45 L40 45 Z" fill="#C62828"/>
-      </svg>
-    </div>
+    <!-- Section 2 : Vidéo 1 - Présentation du livre -->
+    <VideoSection
+      title="Découvrez Le Grand Livre de Noël en vidéo"
+      description="Voyez concrètement ce que contient le livre : les 4 modules, les activités, la qualité d'impression. Une visite guidée de 2 minutes."
+      videoId={siteConfig.videoIds.presentation}
+      thumbnailUrl={siteConfig.videoThumbnails.presentation}
+      ctaText="Voir la présentation complète"
+      id="video-presentation"
+    />
 
-    <h1 class="text-4xl md:text-6xl font-display font-bold text-rouge-baie mb-6">
-      Le Grand Livre de Noël
-    </h1>
-    <p class="text-xl md:text-2xl text-text-muted mb-8 max-w-2xl">
-      La quête magique de l'étoile approche... Préparez-vous à une immersion totale pour vos enfants dès le 25 décembre 2026.
-    </p>
+    <!-- Section 3 : Problème + Solution -->
+    <ProblemSolution />
 
-    <div class="w-full max-w-lg mb-12">
-      <CountdownTimer />
-    </div>
+    <!-- Section 4 : Les 4 Modules -->
+    <Modules />
 
-    <div class="space-y-4">
-      <p class="text-text-muted">La page de vente sera disponible très bientôt.</p>
-    </div>
-  </section>
+    <!-- Section 5 : Argument n°1 - Réimpression illimitée -->
+    <Reprinting />
+
+    <!-- Section 6 : Vidéo 2 + Aperçu (Flipbook) - À faire étape 4 -->
+    <section id="apercu" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-surface/50" aria-labelledby="apercu-title">
+      <div class="max-w-7xl mx-auto text-center">
+        <span class="inline-block px-4 py-2 rounded-full bg-or/20 text-or font-display font-semibold text-sm mb-6">
+          <Icon name="play" class="w-4 h-4 inline mr-1" aria-hidden="true" />
+          Vidéo 2 + Aperçu interactif — Prochainement
+        </span>
+        <h2 id="apercu-title" class="font-display font-bold text-rouge-baie text-3xl sm:text-4xl mb-6">
+          Feuilletez le livre avant d'acheter
+        </h2>
+        <p class="text-lg text-text-muted mb-8 max-w-2xl mx-auto">
+          Une vidéo de démonstration + un flipbook interactif pour voir chaque page (sauf les 3 pages défectueuses).
+        </p>
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-bleu-nuit/10 border border-bleu-nuit/30 rounded-full text-bleu-nuit text-sm font-medium">
+          <Icon name="clock" class="w-4 h-4" aria-hidden="true" />
+          En cours de préparation — Étape 4
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7 : Bénéfices pour l'enfant - À faire étape 3 -->
+    <section id="benefices" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8" aria-labelledby="benefices-title">
+      <div class="max-w-7xl mx-auto text-center">
+        <span class="inline-block px-4 py-2 rounded-full bg-vert-sapin/10 text-vert-sapin font-display font-semibold text-sm mb-6">
+          Pour votre enfant
+        </span>
+        <h2 id="benefices-title" class="font-display font-bold text-rouge-baie text-3xl sm:text-4xl mb-6">
+          Des bénéfices concrets, <span class="text-vert-sapin">durables</span>
+        </h2>
+        <p class="text-lg text-text-muted mb-8 max-w-2xl mx-auto">
+          Plus qu'un simple cahier d'activités, c'est un outil de développement ludique.
+        </p>
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-bleu-nuit/10 border border-bleu-nuit/30 rounded-full text-bleu-nuit text-sm font-medium">
+          <Icon name="clock" class="w-4 h-4" aria-hidden="true" />
+          En cours de préparation — Étape 3
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 8 : Bonus et personnalisation - À faire étape 3 -->
+    <section id="bonus" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-surface/50" aria-labelledby="bonus-title">
+      <div class="max-w-7xl mx-auto text-center">
+        <span class="inline-block px-4 py-2 rounded-full bg-or/20 text-or font-display font-semibold text-sm mb-6">
+          <Icon name="gift" class="w-4 h-4 inline mr-1" aria-hidden="true" />
+          Offerts
+        </span>
+        <h2 id="bonus-title" class="font-display font-bold text-rouge-baie text-3xl sm:text-4xl mb-6">
+          3 bonus exclusifs pour <span class="text-vert-sapin">prolonger la magie</span>
+        </h2>
+        <p class="text-lg text-text-muted mb-8 max-w-2xl mx-auto">
+          Diplôme du Petit Lutin, Carte de vœux à colorier, Étiquettes cadeaux personnalisables.
+        </p>
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-bleu-nuit/10 border border-bleu-nuit/30 rounded-full text-bleu-nuit text-sm font-medium">
+          <Icon name="clock" class="w-4 h-4" aria-hidden="true" />
+          En cours de préparation — Étape 3
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 9 : Vidéo 3 - Comment ça marche - À faire étape 5 -->
+    <VideoSection
+      title="Comment ça marche ? C'est simple."
+      description="De l'achat à l'impression en 3 étapes. Regardez la démo complète du processus de paiement Chariow et de téléchargement."
+      videoId={siteConfig.videoIds.paiement}
+      thumbnailUrl={siteConfig.videoThumbnails.paiement}
+      ctaText="Voir le processus complet"
+      id="video-process"
+    />
+
+    <!-- Section 10 : Offre + Urgence + Garantie - À faire étape 6 -->
+    <section id="offre" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8" aria-labelledby="offre-title">
+      <div class="max-w-7xl mx-auto text-center">
+        <span class="inline-block px-4 py-2 rounded-full bg-rouge-baie/10 text-rouge-baie font-display font-semibold text-sm mb-6">
+          <Icon name="alert-triangle" class="w-4 h-4 inline mr-1" aria-hidden="true" />
+          Offre limitée
+        </span>
+        <h2 id="offre-title" class="font-display font-bold text-rouge-baie text-3xl sm:text-4xl mb-6">
+          Votre offre de Noël : <span class="text-or">{formatPrice(siteConfig.pricePromo)}</span> au lieu de {formatPrice(siteConfig.priceNormal)}
+        </h2>
+        <p class="text-lg text-text-muted mb-8 max-w-2xl mx-auto">
+          Prix promo valable 24h, se renouvelle automatiquement jusqu'au 31 décembre. Garantie satisfait ou remboursé selon conditions Chariow.
+        </p>
+        <CountdownTimer />
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-bleu-nuit/10 border border-bleu-nuit/30 rounded-full text-bleu-nuit text-sm font-medium">
+          <Icon name="clock" class="w-4 h-4" aria-hidden="true" />
+          Section complète à finaliser — Étape 6
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 11 : Preuve sociale - Masquée par défaut (siteConfig.showSocialProof: false) -->
+    {siteConfig.showSocialProof && (
+    <section id="preuve-sociale" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-surface/50" aria-labelledby="preuve-title">
+      <div class="max-w-7xl mx-auto text-center">
+        <span class="inline-block px-4 py-2 rounded-full bg-vert-sapin/10 text-vert-sapin font-display font-semibold text-sm mb-6">
+          <Icon name="users" class="w-4 h-4 inline mr-1" aria-hidden="true" />
+          Parents satisfaits
+        </span>
+        <h2 id="preuve-title" class="font-display font-bold text-rouge-baie text-3xl sm:text-4xl mb-6">
+          Ils ont offert la magie de Noël à leurs enfants
+        </h2>
+        <p class="text-lg text-text-muted mb-8 max-w-2xl mx-auto">
+          Section masquée tant qu'il n'y a pas de vrais témoignages (conformité éthique).
+        </p>
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-bleu-nuit/10 border border-bleu-nuit/30 rounded-full text-bleu-nuit text-sm font-medium">
+          <Icon name="clock" class="w-4 h-4" aria-hidden="true" />
+          En cours de préparation — Étape 6
+        </div>
+      </div>
+    </section>
+    )}
+
+    <!-- Section 12 : FAQ - Convertie en <details>/<summary> sémantique -->
+    <section id="faq" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8" aria-labelledby="faq-title">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12">
+          <span class="inline-block px-4 py-2 rounded-full bg-bleu-nuit/10 text-bleu-nuit font-display font-semibold text-sm mb-4">
+            <Icon name="help-circle" class="w-4 h-4 inline mr-1" aria-hidden="true" />
+            Vos questions
+          </span>
+          <h2 id="faq-title" class="font-display font-bold text-rouge-baie text-3xl sm:text-4xl mb-4">
+            Questions fréquentes
+          </h2>
+        </div>
+        <div class="space-y-4">
+          <details class="bg-neige rounded-xl border border-or/20 overflow-hidden group">
+            <summary class="w-full px-6 py-4 text-left font-display font-semibold text-text hover:bg-or/10 transition-colors flex items-center justify-between cursor-pointer list-none group-open:rounded-none">
+              <span>Comment je reçois le livre après paiement ?</span>
+              <Icon name="chevron-down" class="w-5 h-5 text-text-muted flex-shrink-0 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div class="px-6 pb-4 text-text-muted animate-fade-in">Téléchargement immédiat + email avec lien permanent.</div>
+          </details>
+          <details class="bg-neige rounded-xl border border-or/20 overflow-hidden group">
+            <summary class="w-full px-6 py-4 text-left font-display font-semibold text-text hover:bg-or/10 transition-colors flex items-center justify-between cursor-pointer list-none group-open:rounded-none">
+              <span>Est-ce que je peux imprimer en noir et blanc ?</span>
+              <Icon name="chevron-down" class="w-5 h-5 text-text-muted flex-shrink-0 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div class="px-6 pb-4 text-text-muted animate-fade-in">Oui, le PDF est optimisé pour l'impression N&B économique.</div>
+          </details>
+          <details class="bg-neige rounded-xl border border-or/20 overflow-hidden group">
+            <summary class="w-full px-6 py-4 text-left font-display font-semibold text-text hover:bg-or/10 transition-colors flex items-center justify-between cursor-pointer list-none group-open:rounded-none">
+              <span>Combien de fois puis-je réimprimer ?</span>
+              <Icon name="chevron-down" class="w-5 h-5 text-text-muted flex-shrink-0 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div class="px-6 pb-4 text-text-muted animate-fade-in">Autant de fois que vous voulez, usage familial illimité.</div>
+          </details>
+          <details class="bg-neige rounded-xl border border-or/20 overflow-hidden group">
+            <summary class="w-full px-6 py-4 text-left font-display font-semibold text-text hover:bg-or/10 transition-colors flex items-center justify-between cursor-pointer list-none group-open:rounded-none">
+              <span>Quels moyens de paiement sur Chariow ?</span>
+              <Icon name="chevron-down" class="w-5 h-5 text-text-muted flex-shrink-0 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+            </summary>
+            <div class="px-6 pb-4 text-text-muted animate-fade-in">Mobile Money, carte bancaire, virement, et autres selon votre pays.</div>
+          </details>
+        </div>
+        <div class="text-center mt-8">
+          <a
+            href={siteConfig.chariowUrl}
+            class="btn btn-primary w-full sm:w-auto text-lg px-8 py-4"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta-position="faq"
+          >
+            <span>
+              <Icon name="gift" class="w-5 h-5 inline mr-2" aria-hidden="true" />
+              Je commande maintenant
+            </span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 13 : CTA Final -->
+    <section id="cta-final" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-bleu-nuit via-vert-sapin to-rouge-baie" aria-labelledby="cta-final-title">
+      <div class="max-w-7xl mx-auto text-center">
+        <h2 id="cta-final-title" class="font-display font-bold text-neige text-3xl sm:text-4xl md:text-5xl mb-6">
+          Offrez-leur la plus belle <span class="text-or">magie de Noël</span> cette année
+        </h2>
+        <p class="text-lg sm:text-xl text-creme mb-10 max-w-2xl mx-auto">
+          55 pages d'activités magiques. Téléchargement immédiat. Imprimable à vie pour toute la famille.
+          <br class="hidden sm:block" />
+          <strong class="text-neige">{formatPrice(siteConfig.pricePromo)}</strong> au lieu de {formatPrice(siteConfig.priceNormal)} — Offre valable 24h, renouvelée jusqu'au 31 décembre.
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+          <a
+            href={siteConfig.chariowUrl}
+            class="btn btn-gift w-full sm:w-auto text-lg px-8 py-4"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta-position="final-main"
+          >
+            <span>
+              <Icon name="gift" class="w-5 h-5 inline mr-2" aria-hidden="true" />
+              J'accède au Grand Livre de Noël maintenant
+            </span>
+          </a>
+          <a
+            href={siteConfig.whatsappUrl}
+            class="btn bg-vert-sapin hover:bg-vert-sapin/90 text-neige w-full sm:w-auto text-lg px-8 py-4"
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cta-position="final-whatsapp"
+          >
+            <span>
+              <Icon name="whatsapp" class="w-5 h-5 inline mr-2" aria-hidden="true" />
+              Question ? WhatsApp
+            </span>
+          </a>
+        </div>
+
+        <p class="text-sm text-creme/70 max-w-xl mx-auto">
+          Paiement sécurisé via Chariow · Téléchargement instantané · Garantie satisfait ou remboursé
+        </p>
+      </div>
+    </section>
 
   <MobileStickyBar />
 </Base>
+
+<style>
+  /* Animation pour les détails FAQ */
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-in {
+    animation: fade-in 0.2s ease-out;
+  }
+
+  /* Masquer le marqueur par défaut de summary */
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::marker {
+    content: "";
+  }
+</style>

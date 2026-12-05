@@ -1,7 +1,8 @@
 ---
 // MobileStickyBar.astro - Barre d'achat collée en bas sur mobile
 // Apparaît au scroll après le hero
-const CHARIOW_URL = "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
+import { siteConfig, formatPrice } from '@/config/site';
+import Icon from '@/components/ui/Icon.astro';
 ---
 
 <div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Achat rapide mobile">
@@ -25,20 +26,23 @@ const CHARIOW_URL = "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout";
       <div>
         <p class="font-display font-bold text-neige text-sm sm:text-base">Le Grand Livre de Noël</p>
         <div class="flex items-baseline gap-2">
-          <span class="price font-display font-bold">2 000 FCFA</span>
-          <span class="old-price">8 000 FCFA</span>
+          <span class="price font-display font-bold">{formatPrice(siteConfig.pricePromo)}</span>
+          <span class="old-price">{formatPrice(siteConfig.priceNormal)}</span>
         </div>
       </div>
     </div>
 
     <a
-      href={CHARIOW_URL}
+      href={siteConfig.chariowUrl}
       class="btn btn-gift w-full sm:w-auto"
       target="_blank"
       rel="noopener noreferrer"
       data-cta-position="mobile-sticky-bar"
     >
-      <span>🎁 J'en profite</span>
+      <span>
+        <Icon name="gift" class="w-4 h-4 inline mr-2" aria-hidden="true" />
+        J'en profite
+      </span>
     </a>
   </div>
 </div>

@@ -1,0 +1,6 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1280" height="720" fill="#1a1a2e"/>
+  <text x="640" y="300" font-family="Arial, sans-serif" font-size="64" font-weight="bold" fill="#F4B942" text-anchor="middle">VIDÉO 2</text>
+  <text x="640" y="380" font-family="Arial, sans-serif" font-size="48" fill="#F4B942" text-anchor="middle">Aperçu & Flipbook</text>
+  <polygon points="600,360 700,400 600,440" fill="#F4B942"/>
+</svg>

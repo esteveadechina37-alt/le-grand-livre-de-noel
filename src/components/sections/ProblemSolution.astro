@@ -1,0 +1,92 @@
+---
+// ProblemSolution.astro - Section Problème + Solution
+import { siteConfig } from '@/config/site';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<section id="probleme-solution" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-surface/50" aria-labelledby="probleme-title">
+  <div class="max-w-7xl mx-auto">
+    <header class="text-center mb-16">
+      <span class="inline-block px-4 py-2 rounded-full bg-rouge-baie/10 text-rouge-baie font-display font-semibold text-sm mb-4">
+        Le problème des fêtes
+      </span>
+      <h2 id="probleme-title" class="font-display font-bold text-rouge-baie text-3xl sm:text-4xl mb-4">
+        Vos enfants s'ennuient devant les écrans pendant les vacances ?
+      </h2>
+      <p class="text-lg text-text-muted max-w-2xl mx-auto">
+        Les fêtes devraient être magiques, pas stressantes. Pourtant, beaucoup de parents font face au même casse-tête chaque année...
+      </p>
+    </header>
+
+    <div class="grid md:grid-cols-2 gap-8 mb-16">
+      <!-- Problème -->
+      <article class="bg-neige rounded-2xl p-6 sm:p-8 shadow-medium border-l-4 border-rouge-baie relative">
+        <div class="absolute -top-4 left-8 w-12 h-12 bg-rouge-baie rounded-full flex items-center justify-center text-neige font-bold text-xl">
+          1
+        </div>
+        <h3 class="font-display font-bold text-rouge-baie text-xl mb-4 pt-4">L'ennui des enfants</h3>
+        <p class="text-text-muted mb-4">Les journées de vacances s'étirent, les enfants tournent en rond, réclament les tablettes, se disputent. L'ennui s'installe et la magie de Noël s'évapore.</p>
+        <p class="text-text-muted">Vous voulez qu'ils profitent, qu'ils créent, qu'ils rêvent... mais vous manquez d'idées clés en main.</p>
+      </article>
+
+      <!-- Problème -->
+      <article class="bg-neige rounded-2xl p-6 sm:p-8 shadow-medium border-l-4 border-rouge-baie relative">
+        <div class="absolute -top-4 left-8 w-12 h-12 bg-rouge-baie rounded-full flex items-center justify-center text-neige font-bold text-xl">
+          2
+        </div>
+        <h3 class="font-display font-bold text-rouge-baie text-xl mb-4 pt-4">La surcharge d'écrans</h3>
+        <p class="text-text-muted mb-4">Par défaut, c'est tablette, dessins animés, jeux vidéo. Facile, mais culpabilisant. Vous savez que ce n'est pas ce qu'il y a de mieux pour leur développement.</p>
+        <p class="text-text-muted">Vous cherchez une alternative constructive, qui les captive vraiment.</p>
+      </article>
+
+      <!-- Problème -->
+      <article class="bg-neige rounded-2xl p-6 sm:p-8 shadow-medium border-l-4 border-rouge-baie relative">
+        <div class="absolute -top-4 left-8 w-12 h-12 bg-rouge-baie rounded-full flex items-center justify-center text-neige font-bold text-xl">
+          3
+        </div>
+        <h3 class="font-display font-bold text-rouge-baie text-xl mb-4 pt-4">Le manque de temps pour préparer</h3>
+        <p class="text-text-muted mb-4">Entre le travail, les courses, le repas de Noël, la déco... Vous n'avez pas des heures à chercher des activités sur Pinterest, les imprimer une par une, les adapter.</p>
+        <p class="text-text-muted">Il vous faut du clé en main, tout de suite, sans prise de tête.</p>
+      </article>
+
+      <!-- Problème -->
+      <article class="bg-neige rounded-2xl p-6 sm:p-8 shadow-medium border-l-4 border-rouge-baie relative">
+        <div class="absolute -top-4 left-8 w-12 h-12 bg-rouge-baie rounded-full flex items-center justify-center text-neige font-bold text-xl">
+          4
+        </div>
+        <h3 class="font-display font-bold text-rouge-baie text-xl mb-4 pt-4">Les cahiers jetables, à usage unique</h3>
+        <p class="text-text-muted mb-4">Vous achetez un cahier d'activités, l'enfant le finit en une après-midi, et il finit à la poubelle. 15€ partis pour 2h d'occupation. Pas rentable.</p>
+        <p class="text-text-muted">Vous voulez quelque chose de durable, réutilisable pour les frères/sœurs, les années suivantes.</p>
+      </article>
+    </div>
+
+    <!-- Solution -->
+    <div class="bg-gradient-to-br from-vert-sapin via-vert-sapin to-rouge-baie rounded-3xl p-6 sm:p-8 md:p-12 text-neige relative overflow-hidden">
+      <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cpath d=%22M50 0 L100 50 L50 100 L0 50 Z%22 fill=%22%23F4B942%22 fill-opacity=%220.05%22/%3E%3C/svg%3E')] bg-cover" aria-hidden="true"></div>
+
+      <div class="relative z-10 text-center">
+        <span class="inline-block px-4 py-2 rounded-full bg-or/20 text-or font-display font-semibold text-sm mb-6">
+          <Icon name="sparkles" class="w-4 h-4 inline mr-1" aria-hidden="true" /> La solution tout-en-un
+        </span>
+        <h2 class="font-display font-bold text-4xl sm:text-5xl mb-6">
+          Le Grand Livre de Noël :<br />
+          <span class="text-or">55 pages d'activités variées</span> à imprimer chez vous,<br />
+          <span class="text-or">réimprimable à volonté</span> pour tous vos enfants.
+        </h2>
+        <p class="text-lg text-creme mb-8 max-w-2xl mx-auto">
+          Fini l'ennui, les écrans par défaut, la préparation interminable. Un seul PDF, téléchargement immédiat, des heures d'activités éducatives et créatives.
+        </p>
+
+        <a
+          href={siteConfig.chariowUrl}
+          class="btn btn-gift text-lg px-8 py-4"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-cta-position="problem-solution"
+        >
+          <span><Icon name="gift" class="w-5 h-5 inline mr-2" aria-hidden="true" /> Je veux le Grand Livre de Noël</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

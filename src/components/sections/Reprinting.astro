@@ -1,0 +1,141 @@
+---
+// Reprinting.astro - Section argument n°1 : Réimpression illimitée
+import { siteConfig } from '@/config/site';
+import Icon from '@/components/ui/Icon.astro';
+---
+
+<section id="reimpression" class="py-16 sm:py-24 px-4 sm:px-6 lg:px-8 bg-surface/50" aria-labelledby="reimpression-title">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+      <!-- Visuel : livre qui se multiplie -->
+      <div class="relative flex justify-center lg:justify-end order-2 lg:order-1">
+        <div class="relative w-full max-w-md">
+          <!-- Livre principal -->
+          <div class="mockup-3d relative z-10">
+            <div class="aspect-[3/4] bg-surface rounded-2xl shadow-strong border-4 border-vert-sapin/30 relative overflow-hidden">
+              <div class="absolute inset-0 bg-gradient-to-br from-vert-sapin via-vert-sapin to-rouge-baie flex flex-col items-center justify-center p-8 text-neige">
+                <div class="w-16 h-16 bg-or rounded-full flex items-center justify-center mb-4">
+                  <svg class="w-10 h-10 text-vert-sapin" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                  </svg>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-center">Imprimez</h3>
+                <p class="text-center text-creme">autant de fois</p>
+                <p class="text-center text-creme">que vous voulez</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Effet de multiplication (copies) -->
+          <div class="absolute top-4 -right-10 w-48 h-48 opacity-60" aria-hidden="true">
+            <div class="absolute top-0 right-0 w-full h-full bg-surface rounded-xl shadow-medium border-2 border-or/30 transform rotate-3" style="transform-origin: center;">
+              <div class="w-8 h-8 bg-or/20 rounded mx-auto mt-4 flex items-center justify-center">
+                <svg class="w-5 h-5 text-or" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4"/></svg>
+              </div>
+            </div>
+            <div class="absolute top-8 right-8 w-full h-full bg-surface rounded-xl shadow-medium border-2 border-or/20 transform -rotate-2" style="transform-origin: center;">
+              <div class="w-8 h-8 bg-or/10 rounded mx-auto mt-4 flex items-center justify-center">
+                <svg class="w-5 h-5 text-or/50" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4"/></svg>
+              </div>
+            </div>
+            <div class="absolute top-16 right-16 w-full h-full bg-surface rounded-xl shadow-soft border-2 border-or/10 transform rotate-1" style="transform-origin: center;">
+              <div class="w-8 h-8 bg-or/5 rounded mx-auto mt-4 flex items-center justify-center">
+                <svg class="w-5 h-5 text-or/30" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Flèches imprimante -->
+          <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 animate-float" aria-hidden="true">
+            <svg class="w-10 h-10 text-or" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+            <span class="text-xs text-text-muted font-medium">Imprimez encore</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contenu : Argumentaire -->
+      <div class="order-1 lg:order-2 text-center lg:text-left">
+        <span class="inline-block px-4 py-2 rounded-full bg-or/20 text-or font-display font-semibold text-sm mb-6">
+          <Icon name="lightbulb" class="w-4 h-4 inline mr-1" aria-hidden="true" /> Argument n°1 — Le plus rentable
+        </span>
+        <h2 id="reimpression-title" class="font-display font-bold text-rouge-baie text-3xl sm:text-4xl mb-6">
+          Un seul achat, <span class="text-vert-sapin">des impressions infinies</span>
+        </h2>
+
+        <p class="text-lg text-text-muted mb-8">
+          Contrairement aux cahiers d'activités classiques qu'on jette une fois finis,
+          <strong class="text-text">Le Grand Livre de Noël est un PDF que vous imprimez chez vous, autant de fois que vous voulez.</strong>
+        </p>
+
+        <div class="space-y-4 mb-8">
+          <div class="flex items-start gap-4 p-4 bg-neige rounded-xl border border-or/20">
+            <div class="w-10 h-10 bg-or/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-or" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="text-left">
+              <h4 class="font-display font-semibold text-text mb-1">Pour tous vos enfants</h4>
+              <p class="text-text-muted text-sm">Frère, sœur, cousin, nièce — chacun a son propre exemplaire, sans racheter.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-4 bg-neige rounded-xl border border-or/20">
+            <div class="w-10 h-10 bg-or/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-or" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="text-left">
+              <h4 class="font-display font-semibold text-text mb-1">Chaque année, à vie</h4>
+              <p class="text-text-muted text-sm">Noël 2026, 2027, 2028... Le livre ne s'use jamais, il grandit avec la famille.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-4 bg-neige rounded-xl border border-or/20">
+            <div class="w-10 h-10 bg-or/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-or" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="text-left">
+              <h4 class="font-display font-semibold text-text mb-1">Pages favorites = réimprimées</h4>
+              <p class="text-text-muted text-sm">L'enfant a adoré le labyrinthe du Module 3 ? Réimprimez juste cette page, 10 fois si ça lui plaît.</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4 p-4 bg-neige rounded-xl border border-or/20">
+            <div class="w-10 h-10 bg-or/20 rounded-lg flex items-center justify-center flex-shrink-0">
+              <svg class="w-5 h-5 text-or" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+            <div class="text-left">
+              <h4 class="font-display font-semibold text-text mb-1">Économie massive</h4>
+              <p class="text-text-muted text-sm">Un cahier papier = 15–25€ pour 1 enfant, 1 fois. Ici : <strong class="text-rouge-baie">2 000 FCFA pour toute la famille, pour toujours.</strong></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Badge usage familial -->
+        <div class="inline-flex items-center gap-2 px-4 py-2 bg-vert-sapin/10 border border-vert-sapin/30 rounded-full text-vert-sapin text-sm font-medium">
+          <Icon name="check-circle" class="w-4 h-4" aria-hidden="true" />
+          Usage familial illimité — Pas de DRM, pas de limite
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA centré -->
+    <div class="text-center mt-12">
+      <a
+        href={siteConfig.chariowUrl}
+        class="btn btn-gift w-full sm:w-auto text-lg px-8 py-4"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-cta-position="reprinting"
+      >
+        <span><Icon name="gift" class="w-5 h-5 inline mr-2" aria-hidden="true" /> J'en profite — Impression illimitée incluse</span>
+      </a>
+    </div>
+  </div>
+</section>
