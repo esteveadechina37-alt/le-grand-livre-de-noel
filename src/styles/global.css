@@ -23,8 +23,8 @@
   --color-border: #E0E7EF;
 
   /* === Typographie === */
-  --font-family-display: "Open Sans", sans-serif;
-  --font-family-body: "Open Sans", sans-serif;
+  --font-family-display: "Fredoka", sans-serif;
+  --font-family-body: "Nunito", sans-serif;
 
   /* === Espacements personnalisés === */
   --spacing-xs: 0.25rem;
@@ -59,7 +59,8 @@
 }
 
 /* === Fontsource - Polices hébergées localement === */
-@import "@fontsource-variable/open-sans";
+@import "@fontsource-variable/fredoka";
+@import "@fontsource-variable/nunito";
 
 /* === Base styles === */
 * {
@@ -348,9 +349,9 @@ img {
 /* === WhatsApp Flottant === */
 .whatsapp-float {
   position: fixed;
-  bottom: 100px;
-  right: var(--spacing-lg);
-  z-index: 90;
+  bottom: max(1rem, env(safe-area-inset-bottom));
+  right: 1rem;
+  z-index: 110;
   width: 58px;
   height: 58px;
   display: grid;
@@ -370,9 +371,9 @@ img {
 }
 
 @media (max-width: 640px) {
-  .whatsapp-float {
-    bottom: 180px; /* Au-dessus de la barre d'achat mobile */
-    right: var(--spacing-md);
+  .mobile-sticky-bar.visible .btn {
+    width: calc(100% - 68px);
+    align-self: flex-start;
   }
 }
 
