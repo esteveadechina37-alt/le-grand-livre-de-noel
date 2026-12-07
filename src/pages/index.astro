@@ -5,6 +5,7 @@
 import Base from '../layouts/Base.astro';
 import MobileStickyBar from '../components/ui/MobileStickyBar.astro';
 import Hero from '../components/sections/Hero.astro';
+import ModuleGallery from '../components/sections/ModuleGallery.astro';
 import VideoSection from '../components/sections/VideoSection.astro';
 import ProblemSolution from '../components/sections/ProblemSolution.astro';
 import Modules from '../components/sections/Modules.astro';
@@ -16,17 +17,9 @@ import Icon from '../components/ui/Icon.astro';
 <Base>
   <Hero />
 
-  <div hidden>
-    <!-- Section 2 : Vidéo 1 - Présentation du livre -->
-    <VideoSection
-      title="Découvrez Le Grand Livre de Noël en vidéo"
-      description="Voyez concrètement ce que contient le livre : les 4 modules, les activités, la qualité d'impression. Une visite guidée de 2 minutes."
-      videoId={siteConfig.videoIds.presentation}
-      thumbnailUrl={siteConfig.videoThumbnails.presentation}
-      ctaText="Voir la présentation complète"
-      id="video-presentation"
-    />
+  <ModuleGallery />
 
+  <div hidden>
     <!-- Section 3 : Problème + Solution -->
     <ProblemSolution />
 
