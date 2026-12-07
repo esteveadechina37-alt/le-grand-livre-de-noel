@@ -50,39 +50,21 @@ import Icon from '@/components/ui/Icon.astro';
 <script>
   // Afficher la barre après avoir scrollé au-delà du hero
   const bar = document.getElementById('mobile-sticky-bar');
-  const hero = document.querySelector('section[aria-labelledby="hero-title"]') || document.querySelector('header + *');
+  const hero = document.querySelector('#hero');
 
-  function toggleStickyBar() {
-    if (!bar || !hero) return;
-
-    const heroBottom = hero.getBoundingClientRect().bottom;
-    const shouldShow = heroBottom < window.innerHeight * 0.8;
-
-    if (shouldShow) {
-      bar.classList.add('visible');
-    } else {
-      bar.classList.remove('visible');
-    }
+  if (bar && hero) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
+      const isVisible = !entry.isIntersecting;
+      bar.classList.toggle('visible', isVisible);
+      document.body.classList.toggle('has-mobile-sticky-bar', isVisible);
+    });
+    observer.observe(hero);
   }
-
-  // Écouter le scroll avec throttling
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      window.requestAnimationFrame(() => {
-        toggleStickyBar();
-        ticking = false;
-      });
-      ticking = true;
-    }
-  }, { passive: true });
-
-  // Vérification initiale
-  toggleStickyBar();
 
   // Respecter prefers-reduced-motion
   const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  if (mediaQuery.matches) {
+  if (bar && mediaQuery.matches) {
     bar.style.transition = 'none';
   }
 </script>

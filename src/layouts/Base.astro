@@ -49,6 +49,8 @@ const FORMATTED_NORMAL = formatPrice(PRICE_NORMAL);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(ogImage, Astro.site).href} />
 
+    <link rel="preload" as="image" href="/assets/optimized/hero-background.webp" fetchpriority="high" />
+
     <!-- Canonical -->
     <link rel="canonical" href={Astro.site?.href} />
 

@@ -33,8 +33,8 @@ import Icon from '../../components/ui/Icon.astro';
       </p>
 
       <div class="hero-purchase" id="hero-product">
-        <a class="hero-buy" href={siteConfig.chariowUrl} target="_blank" rel="noopener noreferrer" data-cta-position="hero-main">
-          Acheter <Icon name="chevron-right" class="h-5 w-5" />
+        <a class="hero-buy cta-pulse" href={siteConfig.chariowUrl} target="_blank" rel="noopener noreferrer" data-cta-position="hero-main">
+          <span>Acheter</span><Icon name="chevron-right" class="h-5 w-5" />
         </a>
         <div class="hero-price">
           <strong>{formatPrice(siteConfig.pricePromo)}</strong>
@@ -69,7 +69,7 @@ import Icon from '../../components/ui/Icon.astro';
     background-color: var(--night);
     background-image:
       linear-gradient(90deg, rgb(5 22 17 / 5%) 0%, rgb(5 22 17 / 10%) 38%, rgb(7 20 24 / 38%) 66%, rgb(7 20 24 / 50%) 100%),
-      url('/assets/backgrounds/Le%20Grand%20Livre%20de%20No%C3%ABl%20au%20coin%20chaleureux.png');
+      url('/assets/optimized/hero-background.webp');
     background-size: cover;
     background-position: left center;
   }
@@ -95,8 +95,8 @@ import Icon from '../../components/ui/Icon.astro';
   .hero-copy h1 em { color: #ffe3a0; font-style: italic; }
   .hero-description { max-width: 530px; margin: .9rem 0 1.1rem; color: #fffaf0; font-size: .96rem; line-height: 1.55; text-shadow: 0 1px 5px rgb(0 0 0 / 35%); }
   .hero-purchase { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
-  .hero-buy { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 1rem; padding: .75rem 1.35rem; color: white; background: var(--berry); border-radius: 3px; font-size: 1rem; font-weight: 900; box-shadow: 0 8px 24px rgb(0 0 0 / 25%); transition: transform .2s, background .2s; }
-  .hero-buy:hover { color: white; background: #f05a60; transform: translateY(-2px); }
+  .hero-buy { min-height: 50px; display: inline-flex; align-items: center; justify-content: center; gap: 1rem; padding: .75rem 1.35rem; color: white; background: var(--berry); border-radius: 3px; font-size: 1rem; font-weight: 900; box-shadow: 0 8px 24px rgb(0 0 0 / 25%); transition: background .2s; }
+  .hero-buy:hover { color: white; background: #f05a60; }
   .hero-price { display: flex; align-items: baseline; gap: .7rem; }
   .hero-price strong { color: white; font: 800 1.35rem var(--font-family-display); }
   .hero-price del { color: rgb(255 255 255 / 58%); font-size: .92rem; }
@@ -118,7 +118,7 @@ import Icon from '../../components/ui/Icon.astro';
     .hero-copy { width: min(100%, 620px); }
   }
   @media (max-width: 640px) {
-    .hero-scene { min-height: 100svh; padding: calc(46px + .55rem) 1.15rem 3.25rem; background-image: linear-gradient(180deg, rgb(5 18 20 / 22%), transparent 36%), url('/assets/backgrounds/Le%20Grand%20Livre%20de%20No%C3%ABl%20au%20coin%20chaleureux.png'); background-size: 100% 100%, auto 42vh; background-position: center, left calc(46px + .55rem + 64px); background-repeat: no-repeat; }
+    .hero-scene { min-height: 100svh; padding: calc(46px + .55rem) 1.15rem 3.25rem; background-image: linear-gradient(180deg, rgb(5 18 20 / 22%), transparent 36%), url('/assets/optimized/hero-background.webp'); background-size: 100% 100%, auto 42vh; background-position: center, left calc(46px + .55rem + 64px); background-repeat: no-repeat; }
     .hero-scene::before { background: linear-gradient(180deg, rgb(5 18 20 / 16%), transparent 34%, transparent 60%, rgb(5 18 20 / 32%)); }
     .hero-nav { min-height: 64px; padding: .35rem .45rem .35rem .7rem; }
     .brand-mark { gap: .55rem; }

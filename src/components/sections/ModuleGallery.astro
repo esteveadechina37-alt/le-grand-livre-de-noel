@@ -10,44 +10,44 @@ const modules: GalleryModule[] = [
   {
     id: 1,
     name: 'Module 1',
-    cover: '/assets/Module1/couverture 1.png',
+    cover: '/assets/optimized/module-1-cover.webp',
     pages: [
-      '/assets/Module1/8.png',
-      '/assets/Module1/11.png',
-      '/assets/Module1/14.png',
-      '/assets/Module1/16.png',
+      '/assets/optimized/module-1-page-01.webp',
+      '/assets/optimized/module-1-page-02.webp',
+      '/assets/optimized/module-1-page-03.webp',
+      '/assets/optimized/module-1-page-04.webp',
     ],
   },
   {
     id: 2,
     name: 'Module 2',
-    cover: '/assets/Module2/couverture2.png',
+    cover: '/assets/optimized/module-2-cover.webp',
     pages: [
-      '/assets/Module2/Père Noël dans la neige enchantée.png',
-      '/assets/Module2/Père Noël en pleine course enneigée.png',
-      '/assets/Module2/Fiche créative de Noël _ accessoire de héros.png',
+      '/assets/optimized/module-2-page-01.webp',
+      '/assets/optimized/module-2-page-02.webp',
+      '/assets/optimized/module-2-page-03.webp',
     ],
   },
   {
     id: 3,
     name: 'Module 3',
-    cover: '/assets/Module3/couverture3.jpg',
+    cover: '/assets/optimized/module-3-cover.webp',
     pages: [
-      '/assets/Module3/7.png',
-      '/assets/Module3/6.png',
-      '/assets/Module3/5.png',
-      '/assets/Module3/3.png',
+      '/assets/optimized/module-3-page-01.webp',
+      '/assets/optimized/module-3-page-02.webp',
+      '/assets/optimized/module-3-page-03.webp',
+      '/assets/optimized/module-3-page-04.webp',
     ],
   },
   {
     id: 4,
     name: 'Module 4',
-    cover: '/assets/Module4/couverture 4.png',
+    cover: '/assets/optimized/module-4-cover.webp',
     pages: [
-      '/assets/Module4/Câlin magique au village de Noël.png',
-      '/assets/Module4/Carte de vœux magique 2027.png',
-      '/assets/Module4/Étiquettes.png',
-      '/assets/Module4/Mission.png',
+      '/assets/optimized/module-4-page-01.webp',
+      '/assets/optimized/module-4-page-02.webp',
+      '/assets/optimized/module-4-page-03.webp',
+      '/assets/optimized/module-4-page-04.webp',
     ],
   },
 ];
@@ -59,6 +59,15 @@ const modules: GalleryModule[] = [
   data-modules={JSON.stringify(modules)}
   aria-labelledby="module-gallery-title"
 >
+  <img
+    class="gallery-background"
+    src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+    data-src="/assets/optimized/gallery-background.webp"
+    alt=""
+    aria-hidden="true"
+    loading="lazy"
+    decoding="async"
+  />
   <div class="gallery-snow" aria-hidden="true"></div>
 
   <div class="gallery-content">
@@ -118,9 +127,11 @@ const modules: GalleryModule[] = [
             <div class="cover-frame">
               <img
                 id="module-cover"
-                src={encodeURI(modules[0].cover)}
+                src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
                 alt="Couverture du module 1"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
               />
 
               <div id="cover-placeholder" class="image-placeholder" hidden>
@@ -163,9 +174,11 @@ const modules: GalleryModule[] = [
             <div class="page-frame">
               <img
                 id="module-page"
-                src={encodeURI(modules[0].pages[0])}
+                src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
                 alt="Aperçu de la page 1 du module 1"
-                loading="eager"
+                loading="lazy"
+                decoding="async"
+                fetchpriority="low"
               />
 
               <div id="page-placeholder" class="image-placeholder" hidden>
@@ -337,6 +350,23 @@ const modules: GalleryModule[] = [
     let touchStartY = 0;
     let animationTimeout: number | undefined;
 
+    const loadGalleryBackground = () => {
+      const background =
+        gallery.querySelector<HTMLImageElement>('.gallery-background');
+
+      if (!background || background.dataset.loaded === 'true') {
+        return;
+      }
+
+      const source = background.dataset.src;
+
+      if (source) {
+        background.loading = 'eager';
+        background.src = encodeURI(source);
+        background.dataset.loaded = 'true';
+      }
+    };
+
     const getActiveModule = () =>
       modules.find((module) => module.id === activeModuleId);
 
@@ -352,6 +382,7 @@ const modules: GalleryModule[] = [
         return;
       }
 
+      image.loading = 'eager';
       image.src = encodeURI(source);
       image.hidden = false;
       placeholder.hidden = true;
@@ -452,6 +483,8 @@ const modules: GalleryModule[] = [
       if (!selectedModule) {
         return;
       }
+
+      loadGalleryBackground();
 
       if (animationTimeout) {
         window.clearTimeout(animationTimeout);
@@ -632,7 +665,22 @@ const modules: GalleryModule[] = [
       pagePlaceholder.hidden = false;
     });
 
-    selectModule(modules[0].id);
+    if ('IntersectionObserver' in window) {
+      const galleryObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) {
+          return;
+        }
+
+        galleryObserver.disconnect();
+        loadGalleryBackground();
+        selectModule(activeModuleId);
+      });
+
+      galleryObserver.observe(gallery);
+    } else {
+      loadGalleryBackground();
+      selectModule(activeModuleId);
+    }
   })();
 </script>
 
@@ -644,26 +692,42 @@ const modules: GalleryModule[] = [
     min-height: 100vh;
     padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem);
     overflow: hidden;
-    background:
-      linear-gradient(180deg, rgb(5 18 24 / 66%), rgb(7 22 32 / 78%)),
-      /* CC0 photo by Cristian Grecu: https://commons.wikimedia.org/wiki/File:Snowy_Forest_(Unsplash).jpg */
-      url('/assets/backgrounds/module-gallery-winter-forest.jpg') center 46% / cover no-repeat,
-      var(--color-bleu-nuit);
+    background-color: var(--color-bleu-nuit);
     border-radius: clamp(1.5rem, 4vw, 3rem) clamp(1.5rem, 4vw, 3rem) 0 0;
     isolation: isolate;
   }
 
   .gallery-content {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     width: min(100%, 1280px);
     margin-inline: auto;
+  }
+
+  .module-gallery::before {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: '';
+    pointer-events: none;
+    background: linear-gradient(180deg, rgb(5 18 24 / 66%), rgb(7 22 32 / 78%));
+  }
+
+  .gallery-background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 46%;
+    pointer-events: none;
   }
 
   .gallery-snow {
     position: absolute;
     inset: 0;
-    z-index: 1;
+    z-index: 2;
     overflow: hidden;
     pointer-events: none;
   }
@@ -671,13 +735,16 @@ const modules: GalleryModule[] = [
   .gallery-snow::before,
   .gallery-snow::after {
     position: absolute;
-    inset: -2px 0 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     content: '';
     background-repeat: repeat;
-    will-change: background-position;
+    will-change: transform;
   }
 
   .gallery-snow::before {
+    top: -190px;
     opacity: 0.62;
     background-image:
       radial-gradient(2px 2px at 24px 32px, rgb(255 255 255 / 90%) 98%, transparent),
@@ -689,6 +756,7 @@ const modules: GalleryModule[] = [
   }
 
   .gallery-snow::after {
+    top: -230px;
     opacity: 0.4;
     background-image:
       radial-gradient(3px 3px at 45px 83px, rgb(255 255 255 / 80%) 98%, transparent),
@@ -747,11 +815,11 @@ const modules: GalleryModule[] = [
   }
 
   @keyframes snow-drift {
-    to { background-position: 0 190px; }
+    to { transform: translate3d(0, 190px, 0); }
   }
 
   @keyframes snow-drift-slow {
-    to { background-position: 0 230px; }
+    to { transform: translate3d(0, 230px, 0); }
   }
 
   .reader-shell {
