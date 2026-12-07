@@ -5,47 +5,42 @@ import { siteConfig, formatPrice } from '@/config/site';
 import Icon from '@/components/ui/Icon.astro';
 ---
 
-<div class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Achat rapide mobile">
-  <div class="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-4 w-full">
-    <div class="flex items-center gap-3">
-      <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-surface shadow-medium flex items-center justify-center overflow-hidden">
-        <!-- Placeholder pour le mockup du livre -->
-        <svg class="w-full h-full text-vert-sapin" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="10" y="15" width="80" height="70" rx="4" fill="url(#bookGrad)" stroke="#C62828" stroke-width="2"/>
-          <defs>
-            <linearGradient id="bookGrad" x1="0" y1="0" x2="80" y2="70" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#FFF6E5"/>
-              <stop offset="100%" stop-color="#F4B942"/>
-            </linearGradient>
-          </defs>
-          <path d="M30 30 L50 20 L70 30" stroke="#C62828" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="50" cy="50" r="15" fill="#C62828" opacity="0.2"/>
-          <path d="M50 40 L50 60 M40 50 L60 50" stroke="#F4B942" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </div>
-      <div>
-        <p class="font-display font-bold text-neige text-sm sm:text-base">Le Grand Livre de Noël</p>
-        <div class="flex items-baseline gap-2">
-          <span class="price font-display font-bold">{formatPrice(siteConfig.pricePromo)}</span>
-          <span class="old-price">{formatPrice(siteConfig.priceNormal)}</span>
+<aside class="mobile-sticky-bar" id="mobile-sticky-bar" aria-label="Achat rapide mobile">
+  <div class="mobile-sticky-inner">
+    <div class="mobile-sticky-product">
+      <span class="mobile-sticky-cover-frame" aria-hidden="true">
+        <img
+          class="mobile-sticky-cover"
+          src="/assets/optimized/book-cover-thumbnail.webp"
+          alt=""
+          width="144"
+          height="216"
+          loading="lazy"
+          decoding="async"
+        />
+      </span>
+      <div class="mobile-sticky-details">
+        <span class="mobile-sticky-eyebrow">Offre de Noël</span>
+        <p class="mobile-sticky-title">Le Grand Livre de Noël</p>
+        <div class="mobile-sticky-prices">
+          <span class="price">{formatPrice(siteConfig.pricePromo)}</span>
+          <del class="old-price">{formatPrice(siteConfig.priceNormal)}</del>
         </div>
       </div>
     </div>
 
     <a
       href={siteConfig.chariowUrl}
-      class="btn btn-gift w-full sm:w-auto"
+      class="mobile-sticky-cta"
       target="_blank"
       rel="noopener noreferrer"
       data-cta-position="mobile-sticky-bar"
     >
-      <span>
-        <Icon name="gift" class="w-4 h-4 inline mr-2" aria-hidden="true" />
-        J'en profite
-      </span>
+      <span>J'en profite</span>
+      <Icon name="gift" class="mobile-sticky-cta-icon" aria-hidden="true" />
     </a>
   </div>
-</div>
+</aside>
 
 <script>
   // Afficher la barre après avoir scrollé au-delà du hero

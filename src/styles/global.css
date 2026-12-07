@@ -373,35 +373,256 @@ img {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: var(--spacing-md);
-  padding-bottom: calc(var(--spacing-md) + env(safe-area-inset-bottom));
-  background: linear-gradient(135deg, var(--color-bleu-nuit) 0%, #153058 100%);
-  box-shadow: 0 -4px 24px rgba(11, 27, 58, 0.2);
+  padding: 0.65rem 0.75rem calc(0.65rem + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 18% 0%, rgba(244, 185, 66, 0.13), transparent 55%),
+    linear-gradient(115deg, #102b29 0%, #0b1b3a 75%);
+  border-top: 1px solid rgba(255, 227, 160, 0.38);
+  box-shadow: 0 -8px 28px rgba(11, 27, 58, 0.28);
   z-index: 100;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--spacing-md);
   transform: translateY(100%);
   transition: transform var(--animate-duration-normal) var(--animate-easing-smooth);
+}
+
+.mobile-sticky-inner {
+  width: min(100%, 560px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-inline: auto;
+}
+
+.mobile-sticky-product {
+  min-width: 0;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.mobile-sticky-cover-frame {
+  width: 44px;
+  height: 60px;
+  display: grid;
+  flex: 0 0 44px;
+  place-items: center;
+  overflow: hidden;
+  background: linear-gradient(145deg, #fffdf6, #e8dfc9);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 7px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.24);
+}
+
+.mobile-sticky-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.mobile-sticky-details {
+  min-width: 0;
+}
+
+.mobile-sticky-eyebrow {
+  display: block;
+  margin-bottom: 0.12rem;
+  color: #ffe3a0;
+  font-size: 0.55rem;
+  font-weight: 900;
+  letter-spacing: 0.09em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.mobile-sticky-title {
+  overflow: hidden;
+  margin: 0;
+  color: #fffaf0;
+  font-family: var(--font-family-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mobile-sticky-prices {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 0.12rem;
 }
 
 .mobile-sticky-bar.visible {
   transform: translateY(0);
 }
 
-.mobile-sticky-bar .price {
+.mobile-sticky-prices .price {
   font-family: var(--font-family-display);
-  font-size: 1.25rem;
+  font-size: 0.95rem;
   font-weight: 700;
   color: var(--color-accent);
 }
 
-.mobile-sticky-bar .old-price {
-  font-size: 0.875rem;
-  color: var(--color-neige);
+.mobile-sticky-prices .old-price {
+  color: rgba(255, 250, 240, 0.68);
+  font-size: 0.67rem;
   text-decoration: line-through;
   opacity: 0.7;
+  white-space: nowrap;
+}
+
+.mobile-sticky-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 46px;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42rem;
+  padding: 0.65rem 0.9rem;
+  color: #241a05;
+  background: linear-gradient(135deg, #ffe9aa 0%, #f4b942 58%, #e8a91f 100%);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  border-radius: 999px;
+  box-shadow: 0 4px 16px rgba(244, 185, 66, 0.2);
+  font-family: var(--font-family-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transform-origin: center;
+  animation: mobile-sticky-pulse 2.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mobile-sticky-cta::after {
+  position: absolute;
+  top: -50%;
+  bottom: -50%;
+  left: -45%;
+  width: 42%;
+  z-index: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.72), transparent);
+  opacity: 0;
+  transform: translateX(-160%) skewX(-18deg);
+  animation: mobile-sticky-shine 4.5s ease-in-out infinite;
+}
+
+.mobile-sticky-cta span,
+.mobile-sticky-cta-icon {
+  position: relative;
+  z-index: 1;
+}
+
+.mobile-sticky-cta-icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.mobile-sticky-cta:hover,
+.mobile-sticky-cta:focus-visible {
+  color: #241a05;
+  animation-play-state: paused;
+}
+
+.mobile-sticky-cta:hover::after,
+.mobile-sticky-cta:focus-visible::after {
+  animation-play-state: paused;
+}
+
+.mobile-sticky-cta:focus-visible {
+  outline: 2px solid #fffaf0;
+  outline-offset: 3px;
+}
+
+@keyframes mobile-sticky-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+@keyframes mobile-sticky-shine {
+  0%, 58% { opacity: 0; transform: translateX(-160%) skewX(-18deg); }
+  65% { opacity: 0.7; }
+  84% { opacity: 0.55; transform: translateX(350%) skewX(-18deg); }
+  92%, 100% { opacity: 0; transform: translateX(350%) skewX(-18deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-sticky-cta {
+    animation-duration: 2.8s !important;
+    animation-iteration-count: infinite !important;
+  }
+
+  .mobile-sticky-cta::after {
+    animation-duration: 4.5s !important;
+    animation-iteration-count: infinite !important;
+  }
+}
+
+@media (max-width: 640px) {
+  .mobile-sticky-inner {
+    gap: 0.55rem;
+  }
+
+  .mobile-sticky-product {
+    gap: 0.5rem;
+  }
+
+  .mobile-sticky-cover-frame {
+    width: 42px;
+    height: 56px;
+    flex-basis: 42px;
+  }
+
+  .mobile-sticky-cta {
+    min-height: 44px;
+    padding-inline: 0.72rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .mobile-sticky-bar {
+    padding-inline: 0.6rem;
+  }
+
+  .mobile-sticky-cover-frame {
+    width: 38px;
+    height: 52px;
+    flex-basis: 38px;
+  }
+
+  .mobile-sticky-eyebrow {
+    font-size: 0.5rem;
+  }
+
+  .mobile-sticky-title {
+    font-size: 0.7rem;
+  }
+
+  .mobile-sticky-prices .old-price {
+    display: none;
+  }
+
+  .mobile-sticky-cta {
+    gap: 0.3rem;
+    padding-inline: 0.62rem;
+    font-size: 0.72rem;
+  }
+
+  .mobile-sticky-cta-icon {
+    width: 0.9rem;
+    height: 0.9rem;
+  }
 }
 
 /* === WhatsApp Flottant === */
@@ -429,62 +650,8 @@ img {
 }
 
 @media (max-width: 640px) {
-  .mobile-sticky-bar > div {
-    flex-direction: row;
-    gap: 0.5rem;
-  }
-
-  .mobile-sticky-bar > div > div:first-child {
-    flex: 1 1 auto;
-    gap: 0.5rem;
-    min-width: 0;
-  }
-
-  .mobile-sticky-bar > div > div:first-child > div:first-child {
-    width: 40px;
-    height: 40px;
-    flex: 0 0 40px;
-  }
-
-  .mobile-sticky-bar p {
-    overflow: hidden;
-    font-size: 0.72rem;
-    line-height: 1.2;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .mobile-sticky-bar .price {
-    font-size: 0.8rem;
-  }
-
-  .mobile-sticky-bar .old-price {
-    font-size: 0.65rem;
-    white-space: nowrap;
-  }
-
-  .mobile-sticky-bar .flex.items-baseline {
-    flex-wrap: nowrap;
-    gap: 0.3rem;
-  }
-
-  .mobile-sticky-bar .btn {
-    width: auto;
-    flex: 0 0 auto;
-    align-self: center;
-    padding: 0.6rem 0.7rem;
-    font-size: 0.8rem;
-    white-space: nowrap;
-  }
-
   .has-mobile-sticky-bar .whatsapp-float {
     bottom: calc(6rem + env(safe-area-inset-bottom));
-  }
-}
-
-@media (max-width: 340px) {
-  .mobile-sticky-bar .old-price {
-    display: none;
   }
 }
 
