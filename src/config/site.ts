@@ -129,6 +129,7 @@ export const siteConfig = {
 
   // Analytics events
   analytics: {
+    metaPixelId: import.meta.env.PUBLIC_META_PIXEL_ID || "1659255738975721",
     ctaClick: "cta_click",
     videoPlay: "video_play",
     flipbookOpen: "flipbook_open",

@@ -5,6 +5,8 @@
 import '../styles/global.css';
 import { siteConfig, formatPrice, getChariowUrl, getWhatsAppUrl } from '../config/site';
 import CountdownTimer from '../components/ui/CountdownTimer.astro';
+import CookieConsent from '../components/ui/CookieConsent.astro';
+import Icon from '../components/ui/Icon.astro';
 
 interface Props {
   title?: string;
@@ -97,42 +99,61 @@ const FORMATTED_NORMAL = formatPrice(PRICE_NORMAL);
     </main>
 
     <!-- Pied de page -->
-    <footer class="bg-bleu-nuit text-neige py-12" role="contentinfo" hidden>
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid gap-8 md:grid-cols-3">
-          <div>
-            <h3 class="text-xl font-display font-bold text-or mb-4">Le Grand Livre de Noël</h3>
-            <p class="text-creme text-sm leading-relaxed">
-              Le cahier de missions officiel pour un Noël magique. Activités éducatives, créativité et fierté pour vos enfants.
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer-inner">
+        <div class="site-footer-top">
+          <div class="site-footer-brand">
+            <a class="site-footer-logo" href="#hero" aria-label="Le Grand Livre de Noël, retour en haut">
+              <span class="site-footer-emblem"><Icon name="christmas-tree" class="h-6 w-6" aria-hidden="true" /></span>
+              <span>Le Grand Livre <strong>de Noël</strong></span>
+            </a>
+            <p>
+              Des activités à imprimer, des moments à partager et un Noël créatif pour toute la famille.
             </p>
+            <a
+              class="site-footer-contact"
+              href={getWhatsAppUrl("Bonjour, je souhaite des infos sur Le Grand Livre de Noël")}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon name="whatsapp" class="h-4 w-4" aria-hidden="true" />
+              Nous contacter
+            </a>
           </div>
-          <div>
-            <h4 class="font-display font-semibold text-neige mb-4">Liens rapides</h4>
-            <nav aria-label="Navigation pied de page">
-              <ul class="space-y-2 text-sm text-creme">
-                <li><a href="#modules" class="hover:text-or transition-colors">Les 4 modules</a></li>
-                <li><a href="#apercu" class="hover:text-or transition-colors">Aperçu du livre</a></li>
-                <li><a href="#faq" class="hover:text-or transition-colors">FAQ</a></li>
-                <li><a href={getWhatsAppUrl("Bonjour, je souhaite des infos sur Le Grand Livre de Noël")} class="hover:text-or transition-colors" target="_blank" rel="noopener noreferrer">Contact (WhatsApp)</a></li>
-              </ul>
-            </nav>
-          </div>
-          <div>
-            <h4 class="font-display font-semibold text-neige mb-4">Légal</h4>
-            <ul class="space-y-2 text-sm text-creme">
-              <li><a href={siteConfig.chariowUrl + "?page=mentions-legales"} class="hover:text-or transition-colors" target="_blank" rel="noopener noreferrer">Mentions légales</a></li>
-              <li><a href={siteConfig.chariowUrl + "?page=cgv"} class="hover:text-or transition-colors" target="_blank" rel="noopener noreferrer">CGV</a></li>
-              <li><a href={siteConfig.chariowUrl + "?page=confidentialite"} class="hover:text-or transition-colors" target="_blank" rel="noopener noreferrer">Confidentialité</a></li>
-              <li><a href={siteConfig.chariowUrl + "?page=remboursement"} class="hover:text-or transition-colors" target="_blank" rel="noopener noreferrer">Politique de remboursement</a></li>
+
+          <nav class="site-footer-column" aria-label="Navigation pied de page">
+            <h2>Explorer</h2>
+            <ul>
+              <li><a href="#book-highlights">Aperçu du contenu</a></li>
+              <li><a href="#produit">Le produit</a></li>
+              <li><a href="#faq">Questions fréquentes</a></li>
+            </ul>
+          </nav>
+
+          <div class="site-footer-column">
+            <h2>Informations</h2>
+            <ul>
+              <li><a href={siteConfig.chariowUrl + "?page=mentions-legales"} target="_blank" rel="noopener noreferrer">Mentions légales</a></li>
+              <li><a href={siteConfig.chariowUrl + "?page=cgv"} target="_blank" rel="noopener noreferrer">Conditions de vente</a></li>
+              <li><a href={siteConfig.chariowUrl + "?page=confidentialite"} target="_blank" rel="noopener noreferrer">Confidentialité</a></li>
+              <li><a href={siteConfig.chariowUrl + "?page=remboursement"} target="_blank" rel="noopener noreferrer">Remboursement</a></li>
+              <li>
+                <button type="button" data-open-cookie-preferences>
+                  Préférences cookies
+                </button>
+              </li>
             </ul>
           </div>
         </div>
-        <div class="mt-8 pt-8 border-t border-vert-sapin/30 text-center text-sm text-creme/70">
+
+        <div class="site-footer-bottom">
           <p>© 2026 Le Grand Livre de Noël. Tous droits réservés.</p>
-          <p class="mt-1">Produit numérique — PDF à imprimer chez vous — Réimprimable à volonté (usage familial)</p>
+          <p>Produit numérique · PDF à imprimer · Usage familial</p>
         </div>
       </div>
     </footer>
+
+    <CookieConsent />
 
     <!-- Script pour expérience onglet immersif -->
     <script is:inline define:vars={{ CHARIOW_URL, WHATSAPP_URL, CHRISTMAS_DATE, PRICE_PROMO, PRICE_NORMAL }}>
@@ -202,3 +223,200 @@ const FORMATTED_NORMAL = formatPrice(PRICE_NORMAL);
 
   </body>
 </html>
+
+<style>
+  .site-footer {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(3rem, 6vw, 5rem) clamp(1rem, 4vw, 3rem) 1.25rem;
+    color: #fffaf0;
+    background:
+      radial-gradient(ellipse at 12% 0, rgb(244 185 66 / 12%), transparent 32%),
+      linear-gradient(135deg, #0b1b2c 0%, #0e302b 60%, #0b1b2c 100%);
+  }
+
+  .site-footer::before {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 1px;
+    content: "";
+    background: linear-gradient(90deg, transparent, rgb(244 185 66 / 70%), transparent);
+  }
+
+  .site-footer-inner {
+    width: min(100%, 1160px);
+    margin-inline: auto;
+  }
+
+  .site-footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 0.8fr));
+    gap: clamp(2rem, 6vw, 5rem);
+    padding-bottom: 3rem;
+  }
+
+  .site-footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: #fffaf0;
+    font: 800 1.2rem/1.1 var(--font-family-display);
+  }
+
+  .site-footer-logo:hover {
+    color: #fffaf0;
+  }
+
+  .site-footer-logo strong {
+    display: block;
+    color: #f4c968;
+  }
+
+  .site-footer-emblem {
+    display: grid;
+    width: 3rem;
+    height: 3rem;
+    flex: 0 0 auto;
+    place-items: center;
+    color: #f4c968;
+    background: rgb(244 185 66 / 10%);
+    border: 1px solid rgb(244 185 66 / 42%);
+    border-radius: 50%;
+  }
+
+  .site-footer-brand > p {
+    max-width: 360px;
+    margin: 1rem 0 1.2rem;
+    color: rgb(255 250 240 / 68%);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .site-footer-contact {
+    display: inline-flex;
+    min-height: 2.7rem;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    color: #fffaf0;
+    background: rgb(255 255 255 / 6%);
+    border: 1px solid rgb(255 250 240 / 19%);
+    border-radius: 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 800;
+    transition: background 180ms ease, border-color 180ms ease;
+  }
+
+  .site-footer-contact:hover {
+    color: #fffaf0;
+    background: rgb(255 255 255 / 12%);
+    border-color: rgb(244 185 66 / 48%);
+  }
+
+  .site-footer-contact svg {
+    color: #f4c968;
+  }
+
+  .site-footer-column h2 {
+    margin: 0 0 1.1rem;
+    color: #f4c968;
+    font: 800 0.78rem var(--font-family-display);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .site-footer-column ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-footer-column a,
+  .site-footer-column button {
+    padding: 0;
+    color: rgb(255 250 240 / 73%);
+    background: none;
+    border: 0;
+    font: 600 0.86rem/1.4 var(--font-family-body);
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 160ms ease;
+  }
+
+  .site-footer-column a:hover,
+  .site-footer-column button:hover {
+    color: #f4c968;
+  }
+
+  .site-footer-column a:focus-visible,
+  .site-footer-column button:focus-visible,
+  .site-footer-logo:focus-visible,
+  .site-footer-contact:focus-visible {
+    outline: 2px solid #f4c968;
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+
+  .site-footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.2rem;
+    color: rgb(255 250 240 / 50%);
+    border-top: 1px solid rgb(255 250 240 / 12%);
+    font-size: 0.72rem;
+  }
+
+  .site-footer-bottom p {
+    margin: 0;
+    font-size: inherit;
+  }
+
+  @media (max-width: 760px) {
+    .site-footer-top {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem 1.5rem;
+    }
+
+    .site-footer-brand {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .site-footer-top {
+      gap: 2rem 1rem;
+    }
+
+    .site-footer-column h2 {
+      font-size: 0.72rem;
+    }
+
+    .site-footer-column a,
+    .site-footer-column button {
+      font-size: 0.78rem;
+    }
+
+    .site-footer-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .site-footer-contact,
+    .site-footer-column a,
+    .site-footer-column button {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,191 @@
+---
+import { siteConfig } from '../../config/site';
+---
+
+<aside
+  id="cookie-consent"
+  class="cookie-consent"
+  role="region"
+  aria-labelledby="cookie-consent-title"
+  data-pixel-id={siteConfig.analytics.metaPixelId}
+  data-price={siteConfig.pricePromo}
+  data-currency={siteConfig.currencyCode}
+  data-content-name={siteConfig.name}
+  hidden
+>
+  <div class="cookie-consent-content">
+    <div>
+      <h2 id="cookie-consent-title">Votre choix concernant les cookies</h2>
+      <p>
+        Avec votre accord, le pixel Meta mesure les visites et les clics vers le paiement pour évaluer nos publicités.
+        Vous pouvez refuser ou modifier votre choix à tout moment dans le pied de page.
+      </p>
+    </div>
+    <div class="cookie-consent-actions">
+      <button type="button" class="cookie-consent-button cookie-consent-reject" data-cookie-reject>
+        Refuser
+      </button>
+      <button type="button" class="cookie-consent-button cookie-consent-accept" data-cookie-accept>
+        Accepter
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script is:inline>
+  const consentPanel = document.getElementById('cookie-consent');
+  const consentKey = 'meta-marketing-consent-v1';
+  const pixelId = consentPanel?.dataset.pixelId;
+  const contentName = consentPanel?.dataset.contentName || 'Le Grand Livre de Noël';
+  const price = Number(consentPanel?.dataset.price || 0);
+  const currency = consentPanel?.dataset.currency || 'XOF';
+
+  function loadMetaPixel() {
+    if (!pixelId || window.fbq) return;
+
+    !(function (f, b, e, v, n, t, s) {
+      if (f.fbq) return;
+      n = f.fbq = function () {
+        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+      };
+      if (!f._fbq) f._fbq = n;
+      n.push = n;
+      n.loaded = true;
+      n.version = '2.0';
+      n.queue = [];
+      t = b.createElement(e);
+      t.async = true;
+      t.src = v;
+      s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s);
+    })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+
+    window.fbq('init', pixelId);
+    window.fbq('track', 'PageView');
+    window.fbq('track', 'ViewContent', {
+      content_name: contentName,
+      content_type: 'product',
+      value: price,
+      currency,
+    });
+
+    document.querySelectorAll('a[href*="mychariow.shop"][data-cta-position]').forEach((link) => {
+      link.addEventListener('click', () => {
+        window.fbq('track', 'InitiateCheckout', {
+          content_name: contentName,
+          content_type: 'product',
+          value: price,
+          currency,
+        });
+      });
+    });
+  }
+
+  function saveConsent(accepted) {
+    localStorage.setItem(consentKey, accepted ? 'accepted' : 'rejected');
+    consentPanel.hidden = true;
+
+    if (accepted) loadMetaPixel();
+  }
+
+  const storedConsent = localStorage.getItem(consentKey);
+  if (storedConsent === 'accepted') {
+    loadMetaPixel();
+  } else if (storedConsent !== 'rejected' && consentPanel) {
+    consentPanel.hidden = false;
+  }
+
+  consentPanel?.querySelector('[data-cookie-accept]')?.addEventListener('click', () => saveConsent(true));
+  consentPanel?.querySelector('[data-cookie-reject]')?.addEventListener('click', () => saveConsent(false));
+  document.querySelector('[data-open-cookie-preferences]')?.addEventListener('click', () => {
+    if (consentPanel) consentPanel.hidden = false;
+  });
+</script>
+
+<style>
+  .cookie-consent {
+    position: fixed;
+    z-index: 1000;
+    right: 1rem;
+    bottom: 1rem;
+    left: 1rem;
+    max-width: 52rem;
+    margin-inline: auto;
+    padding: 1.25rem;
+    color: #0b1b3a;
+    background: #fffaf0;
+    border: 1px solid rgb(11 27 58 / 18%);
+    border-radius: 1rem;
+    box-shadow: 0 12px 40px rgb(11 27 58 / 24%);
+  }
+
+  .cookie-consent[hidden] {
+    display: none !important;
+  }
+
+  .cookie-consent h2 {
+    margin: 0 0 0.35rem;
+    font-size: 1.15rem;
+  }
+
+  .cookie-consent p {
+    margin: 0;
+    color: #4a5d7a;
+    font-size: 0.95rem;
+  }
+
+  .cookie-consent-content,
+  .cookie-consent-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .cookie-consent-content {
+    justify-content: space-between;
+  }
+
+  .cookie-consent-actions {
+    flex-shrink: 0;
+  }
+
+  .cookie-consent-button {
+    min-height: 2.75rem;
+    padding: 0.6rem 1rem;
+    border: 1px solid #1b5e3b;
+    border-radius: 0.6rem;
+    font: 700 0.95rem var(--font-family-display);
+    cursor: pointer;
+  }
+
+  .cookie-consent-reject {
+    color: #1b5e3b;
+    background: transparent;
+  }
+
+  .cookie-consent-accept {
+    color: #fff;
+    background: #1b5e3b;
+  }
+
+  .cookie-consent-button:focus-visible {
+    outline: 3px solid #f4b942;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .cookie-consent-content,
+    .cookie-consent-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .cookie-consent-actions {
+      flex-direction: row;
+    }
+
+    .cookie-consent-button {
+      flex: 1;
+    }
+  }
+</style>
