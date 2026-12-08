@@ -37,9 +37,9 @@ export const siteConfig = {
   },
 
   // SEO / Open Graph
-  ogImage: "/assets/backgrounds/Le Grand Livre de Noël au coin chaleureux.png",
-  ogImageWidth: 1536,
-  ogImageHeight: 1024,
+  ogImage: "/assets/og-grand-livre-noel.jpg",
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
   twitterHandle: "@legrandlvredenoel",
 
   // Contact
