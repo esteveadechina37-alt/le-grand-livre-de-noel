@@ -5,7 +5,7 @@ export const siteConfig = {
   // Identité
   name: "Le Grand Livre de Noël",
   subtitle: "Cahier de missions, Noël 2026 et Nouvel An 2027",
-  description: "Le livre d'activités de Noël ultime pour occuper vos enfants (4-8 ans) pendant les fêtes : écriture, dessin, logique, coloriage. PDF à imprimer chez vous, réimprimable à volonté. Téléchargement immédiat.",
+  description: "Le Grand Livre de Noël : 55 pages au total (50 pages d’activités et 5 pages de couverture) à imprimer pour les 4–8 ans. Un PDF créatif à partager en famille.",
 
   // URLs critiques
   chariowUrl: import.meta.env.PUBLIC_CHARIOW_URL || "https://vvdwdhnv.mychariow.shop/prd_svk1ql7i/checkout",
@@ -37,9 +37,9 @@ export const siteConfig = {
   },
 
   // SEO / Open Graph
-  ogImage: "/assets/backgrounds/6ac1a54b-f346-4205-9d5b-d37a97dbca3e.jpg",
-  ogImageWidth: 1200,
-  ogImageHeight: 630,
+  ogImage: "/assets/backgrounds/Le Grand Livre de Noël au coin chaleureux.png",
+  ogImageWidth: 1536,
+  ogImageHeight: 1024,
   twitterHandle: "@legrandlvredenoel",
 
   // Contact
