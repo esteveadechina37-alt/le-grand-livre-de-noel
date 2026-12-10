@@ -75,6 +75,46 @@ import Icon from '../ui/Icon.astro';
           <span><Icon name="heart" class="h-4 w-4" aria-hidden="true" /> Réimprimable pour la famille</span>
         </div>
 
+        <div class="product-bonuses" aria-labelledby="product-bonuses-title">
+          <div class="product-bonuses-heading">
+            <span class="product-bonus-gift"><Icon name="gift" class="h-4 w-4" aria-hidden="true" /></span>
+            <div>
+              <h4 id="product-bonuses-title">Et 2 livres bonus inclus</h4>
+              <p>Offerts avec le Grand Livre, sans supplément.</p>
+            </div>
+          </div>
+          <div class="product-bonus-list">
+            <article class="product-bonus">
+              <img
+                src="/assets/Lina%20et%20le%20renard%20des%20%C3%A9toiles.png"
+                alt="Couverture de Lina et le renard des étoiles"
+                width="360"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h5>Lina et le renard des étoiles</h5>
+                <p>Une aventure illustrée à partager.</p>
+              </div>
+            </article>
+            <article class="product-bonus">
+              <img
+                src="/assets/Livre%20d%E2%80%99activit%C3%A9s%20R%C3%A9vision%20ludique.png"
+                alt="Couverture du livre d’activités Révision ludique, lots 1 et 2"
+                width="360"
+                height="500"
+                loading="lazy"
+                decoding="async"
+              />
+              <div>
+                <h5>Révision ludique · lots 1 et 2</h5>
+                <p>Un cahier d’activités en bonus.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
         <div class="product-purchase">
           <div class="product-price">
             <span class="product-price-caption">Prix de l’édition</span>
@@ -90,7 +130,7 @@ import Icon from '../ui/Icon.astro';
             rel="noopener noreferrer"
             data-cta-position="product"
           >
-            <span>Obtenir le livre</span>
+            <span>Obtenir le livre + les bonus</span>
             <Icon name="chevron-right" class="h-5 w-5" aria-hidden="true" />
           </a>
         </div>
@@ -438,6 +478,89 @@ import Icon from '../ui/Icon.astro';
     color: #f4c968;
   }
 
+  .product-bonuses {
+    position: relative;
+    z-index: 1;
+    margin: 0 0 1.35rem;
+    padding: 1rem;
+    background: rgb(255 250 240 / 7%);
+    border: 1px solid rgb(244 201 104 / 42%);
+    border-radius: 1rem;
+  }
+
+  .product-bonuses-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .product-bonus-gift {
+    display: grid;
+    width: 2.2rem;
+    height: 2.2rem;
+    flex: 0 0 auto;
+    place-items: center;
+    color: #0e302b;
+    background: #f4c968;
+    border-radius: 0.7rem;
+  }
+
+  .product-bonuses-heading h4,
+  .product-bonuses-heading p,
+  .product-bonus h5,
+  .product-bonus p {
+    margin: 0;
+  }
+
+  .product-bonuses-heading h4 {
+    color: #fffaf0;
+    font: 800 0.94rem/1.3 var(--font-family-display);
+  }
+
+  .product-bonuses-heading p {
+    margin-top: 0.1rem;
+    color: rgb(255 250 240 / 68%);
+    font-size: 0.72rem;
+  }
+
+  .product-bonus-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .product-bonus {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem;
+    background: rgb(0 0 0 / 14%);
+    border: 1px solid rgb(255 250 240 / 12%);
+    border-radius: 0.75rem;
+  }
+
+  .product-bonus img {
+    width: 3.25rem;
+    height: 4.25rem;
+    flex: 0 0 auto;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px rgb(0 0 0 / 24%));
+  }
+
+  .product-bonus h5 {
+    color: #fffaf0;
+    font: 800 0.74rem/1.3 var(--font-family-display);
+  }
+
+  .product-bonus p {
+    margin-top: 0.25rem;
+    color: rgb(255 250 240 / 66%);
+    font-size: 0.65rem;
+    line-height: 1.35;
+  }
+
   .product-purchase {
     display: flex;
     align-items: center;
@@ -588,6 +711,10 @@ import Icon from '../ui/Icon.astro';
     .product-includes {
       flex-direction: column;
       gap: 0.45rem;
+    }
+
+    .product-bonus-list {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .product-purchase {
